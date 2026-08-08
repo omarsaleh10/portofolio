@@ -8,12 +8,14 @@ window.addEventListener("load", () => {
 const header = document.querySelector("#header");
 const navToggle = document.querySelector("#navToggle");
 const navLinks = document.querySelector("#navLinks");
+const navOverlay = document.querySelector("#navOverlay");
 const navItems = document.querySelectorAll(".nav-links a");
 
 const closeMenu = () => {
   navToggle.classList.remove("active");
   navToggle.setAttribute("aria-expanded", "false");
   navLinks.classList.remove("open");
+  if (navOverlay) navOverlay.classList.remove("open");
   document.body.classList.remove("menu-open");
 };
 
@@ -21,8 +23,13 @@ navToggle.addEventListener("click", () => {
   const isOpen = navLinks.classList.toggle("open");
   navToggle.classList.toggle("active", isOpen);
   navToggle.setAttribute("aria-expanded", String(isOpen));
+  if (navOverlay) navOverlay.classList.toggle("open", isOpen);
   document.body.classList.toggle("menu-open", isOpen);
 });
+
+if (navOverlay) {
+  navOverlay.addEventListener("click", closeMenu);
+}
 
 navItems.forEach((link) => link.addEventListener("click", closeMenu));
 

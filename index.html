@@ -46,8 +46,11 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-resume-btn" href="assets/Omar_Saleh_CV.pdf" download="Omar_Saleh_CV.pdf" target="_blank"><span
+              class="btn-icon">📄</span> CV</a></li>
       </ul>
     </nav>
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
   </header>
 
   <main>
@@ -73,7 +76,10 @@
 
           <div class="hero-actions">
             <a class="btn primary" href="#projects">View Projects</a>
-            <a class="btn secondary" href="#contact">Contact Me</a>
+            <a class="btn secondary" href="assets/Omar_Saleh_CV.pdf" download="Omar_Saleh_CV.pdf" target="_blank">
+              <span class="btn-icon">📥</span> Download Resume
+            </a>
+            <a class="btn outline" href="#contact">Contact Me</a>
           </div>
 
           <div class="socials" aria-label="Social links">
@@ -232,8 +238,10 @@
         </div>
         <div class="projects-slider-wrapper reveal" id="projectsSliderWrapper">
           <!-- Floating Side Navigation Arrows -->
-          <button class="slider-arrow prev-slide side-arrow left" id="prevProjectBtn" type="button" aria-label="Previous Slide">‹</button>
-          <button class="slider-arrow next-slide side-arrow right" id="nextProjectBtn" type="button" aria-label="Next Slide">›</button>
+          <button class="slider-arrow prev-slide side-arrow left" id="prevProjectBtn" type="button"
+            aria-label="Previous Slide">‹</button>
+          <button class="slider-arrow next-slide side-arrow right" id="nextProjectBtn" type="button"
+            aria-label="Next Slide">›</button>
 
           <!-- Slider Overflow Clip Container -->
           <div class="projects-slider-clip">
@@ -250,7 +258,8 @@
                       </div>
                     </div>
                     <p>Next.js web app reimagining Suhoor table reservations for Ramadan Nights. Built with a responsive
-                      multi-step booking wizard, live slot availability, party size controls, and instant confirmation.</p>
+                      multi-step booking wizard, live slot availability, party size controls, and instant confirmation.
+                    </p>
 
                     <!-- Interactive Step Showcase Tabs -->
                     <div class="workflow-steps" aria-label="Interactive workflow step tabs">
@@ -289,12 +298,12 @@
                       <div class="phone-screen">
                         <img src="assets/tablyet-step1.png" alt="Tablyet Fool - Step 1: Select Night"
                           class="carousel-slide active" data-index="0" data-caption="Step 1: Choose Your Night" />
-                        <img src="assets/tablyet-step2.png" alt="Tablyet Fool - Step 2: Select Time" class="carousel-slide"
-                          data-index="1" data-caption="Step 2: Select Time Slot" />
-                        <img src="assets/tablyet-step3.png" alt="Tablyet Fool - Step 3: Party Size" class="carousel-slide"
-                          data-index="2" data-caption="Step 3: Select Party Size" />
-                        <img src="assets/tablyet-step4.png" alt="Tablyet Fool - Step 4: Final Booking" class="carousel-slide"
-                          data-index="3" data-caption="Step 4: Final Confirmation" />
+                        <img src="assets/tablyet-step2.png" alt="Tablyet Fool - Step 2: Select Time"
+                          class="carousel-slide" data-index="1" data-caption="Step 2: Select Time Slot" />
+                        <img src="assets/tablyet-step3.png" alt="Tablyet Fool - Step 3: Party Size"
+                          class="carousel-slide" data-index="2" data-caption="Step 3: Select Party Size" />
+                        <img src="assets/tablyet-step4.png" alt="Tablyet Fool - Step 4: Final Booking"
+                          class="carousel-slide" data-index="3" data-caption="Step 4: Final Confirmation" />
                       </div>
                       <div class="phone-caption">
                         <span id="carouselCaption">Step 1: Choose Your Night</span>
@@ -315,7 +324,8 @@
                         <h3>AI Laser Beam Profiler Software</h3>
                       </div>
                     </div>
-                    <p>Bachelor project software with Python GUI, image processing, camera software, and beam analysis tools.
+                    <p>Bachelor project software with Python GUI, image processing, camera software, and beam analysis
+                      tools.
                       Features real-time tracking, exposure controls, and high-performance AI rendering.</p>
 
                     <div class="workflow-steps" aria-label="Interactive workflow step tabs">
@@ -342,8 +352,8 @@
                         <span class="dot green"></span>
                       </div>
                       <div class="desktop-screen">
-                        <img src="assets/profiler-gui.png" alt="AI Laser Beam Profiler GUI" class="carousel-slide active"
-                          data-index="0" data-caption="Real-time AI Beam Profiling" />
+                        <img src="assets/profiler-gui.png" alt="AI Laser Beam Profiler GUI"
+                          class="carousel-slide active" data-index="0" data-caption="Real-time AI Beam Profiling" />
                         <img src="assets/profiler-gui.png" alt="AI Laser Beam Profiler Controls" class="carousel-slide"
                           data-index="1" data-caption="Camera Exposure & Controls" />
                       </div>
@@ -364,7 +374,8 @@
                       <h3>Scalable Microservices &amp; Multi-Database Architecture</h3>
                     </div>
                     <p>Highly scalable, containerized microservices architecture built with springboot.</p>
-                    <div class="tags"><span>Java</span><span>Spring Boot</span><span>Docker</span><span>RabbitMQ</span></div>
+                    <div class="tags"><span>Java</span><span>Spring Boot</span><span>Docker</span><span>RabbitMQ</span>
+                    </div>
                     <div class="project-actions"></div>
                   </article>
                   <article class="project-card">
@@ -372,7 +383,8 @@
                       <span class="project-icon">04</span>
                       <h3>Knowledge Graph RAG Hotel Assistant</h3>
                     </div>
-                    <p>AI assistant workflow combining RAG chatbot behavior with structured knowledge graph integration.</p>
+                    <p>AI assistant workflow combining RAG chatbot behavior with structured knowledge graph integration.
+                    </p>
                     <div class="tags"><span>RAG</span><span>Knowledge Graph</span><span>AI Chatbot</span></div>
                     <div class="project-actions"></div>
                   </article>
@@ -391,7 +403,8 @@
                       <span class="project-icon">06</span>
                       <h3>E-Commerce Frontend Website</h3>
                     </div>
-                    <p>React-based storefront experience with responsive layouts, product-focused UI, and modern commerce
+                    <p>React-based storefront experience with responsive layouts, product-focused UI, and modern
+                      commerce
                       patterns.</p>
                     <div class="tags"><span>React</span><span>CSS</span><span>E-Commerce</span></div>
                     <div class="project-actions"></div>
@@ -407,7 +420,8 @@
                       <span class="project-icon">07</span>
                       <h3>Automated Baby Feeder</h3>
                     </div>
-                    <p>VHDL implementation connected to a breadboard hardware system, applying embedded systems concepts.</p>
+                    <p>VHDL implementation connected to a breadboard hardware system, applying embedded systems
+                      concepts.</p>
                     <div class="tags"><span>VHDL</span><span>Hardware</span><span>Embedded</span></div>
                     <div class="project-actions"></div>
                   </article>

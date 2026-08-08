@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Omar Saleh - Resume</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 16mm 14mm 16mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1a202c;
+      background: #ffffff;
+      line-height: 1.45;
+      font-size: 9.8pt;
+    }
+    .header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .name {
+      font-size: 22pt;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #0f172a;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 9pt;
+      color: #475569;
+      font-weight: 500;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .contact-item a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .section {
+      margin-bottom: 13px;
+    }
+    .section-title {
+      font-size: 11pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #0f172a;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+    }
+    .item {
+      margin-bottom: 8px;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .item-title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .item-subtitle {
+      font-size: 9pt;
+      font-weight: 600;
+      color: #2563eb;
+    }
+    .item-date {
+      font-size: 8.5pt;
+      color: #64748b;
+      font-weight: 600;
+    }
+    ul {
+      list-style-type: square;
+      padding-left: 16px;
+      margin-top: 3px;
+    }
+    li {
+      margin-bottom: 3px;
+      color: #334155;
+      font-size: 9.3pt;
+    }
+    li strong {
+      color: #0f172a;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 9pt;
+    }
+    .skill-category {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 6px 10px;
+    }
+    .skill-category strong {
+      display: block;
+      color: #0f172a;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .skill-category span {
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <h1 class="name">Omar Saleh</h1>
+    <div class="contact-info">
+      <span class="contact-item">📞 01200368836</span>
+      <span class="contact-item">✉ <a href="mailto:osaleh369@gmail.com">osaleh369@gmail.com</a></span>
+      <span class="contact-item">📍 5th Settlement, New Cairo, Cairo, Egypt</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title">Education</h2>
+    
+    <div class="item">
+      <div class="item-header">
+        <span class="item-title">German University in Cairo (GUC)</span>
+        <span class="item-date">2021 – Expected 2026</span>
+      </div>
+      <div class="item-subtitle">Bachelor of Computer Science and Engineering</div>
+      <ul>
+        <li>Faculty of Media Engineering Technology</li>
+        <li><strong>Bachelor Project:</strong> AI Laser Beam Profiler Software (GUI & Real-time Image Processing)</li>
+      </ul>
+    </div>
+
+    <div class="item" style="margin-top: 6px;">
+      <div class="item-header">
+        <span class="item-title">Egyptian British International School</span>
+      </div>
+      <div class="item-subtitle">International General Certificate of Secondary Education ("IGCSE")</div>
+      <ul>
+        <li>8 O-levels, 1 AS</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Work Experience</h2>
+    
+    <div class="item">
+      <div class="item-header">
+        <span class="item-title">Revival</span>
+        <span class="item-date">Aug 2025 – Nov 2025</span>
+      </div>
+      <div class="item-subtitle">Frontend Engineer (Part-Time / Intern)</div>
+      <ul>
+        <li>Contributed to Next.js enterprise ERP web application interfaces, implementing component workflows, state management, and reliable UI delivery.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-title">Robusta Technology Group (RTG)</span>
+        <span class="item-date">Jul 2024 – Aug 2024</span>
+      </div>
+      <div class="item-subtitle">Frontend Intern</div>
+      <ul>
+        <li>Worked in the frontend engineering department creating a full-featured E-Commerce web application using React.js within a collaborative engineering team.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <span class="item-title">British Petroleum (BP)</span>
+        <span class="item-date">Aug 2023 – Aug 2023</span>
+      </div>
+      <div class="item-subtitle">IT Intern</div>
+      <ul>
+        <li>Shadowed IT department operations, gaining exposure to Microsoft Power Apps, enterprise technology workflows, and IT infrastructure support.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Programming Projects</h2>
+    <ul>
+      <li><strong>Tablyet Fool Reservation System:</strong> Built & deployed Suhoor table reservation web app using Next.js, featuring multi-step wizard & live slot booking (<a href="https://tablyetfool.vercel.app/" style="color: #2563eb;">tablyetfool.vercel.app</a>).</li>
+      <li><strong>Scalable Microservices Architecture:</strong> Containerized backend services built with Java, Spring Boot, RabbitMQ, Docker, and multi-database connectivity.</li>
+      <li><strong>Knowledge Graph RAG Hotel Assistant:</strong> Intelligent AI assistant chatbot combining Retrieval-Augmented Generation with structured knowledge graphs.</li>
+      <li><strong>AI Laser Beam Profiler Software:</strong> Bachelor project software using Python, custom GUI, and computer vision camera algorithms for real-time laser profiling.</li>
+      <li><strong>MERN Stack Web Platform:</strong> Full-stack web application with MongoDB, Express, React, and Node.js REST APIs.</li>
+      <li><strong>E-Commerce Storefront:</strong> React-based interactive storefront built during Robusta internship.</li>
+      <li><strong>Pipelined Processor Architecture:</strong> Hardware design & implementation of a pipelined CPU architecture in C.</li>
+      <li><strong>Automated Baby Feeder:</strong> Embedded hardware logic programmed with VHDL and breadboard circuit integration.</li>
+      <li><strong>SQL Database Application & Mini Java Game:</strong> Web application backed by relational SQL database and OOP Java mini-game.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <strong>Languages</strong>
+        <span>Python, Java, JavaScript, C, C++, SQL, VHDL</span>
+      </div>
+      <div class="skill-category">
+        <strong>Frontend & Web</strong>
+        <span>HTML, CSS, Tailwind CSS, React, Next.js, MERN</span>
+      </div>
+      <div class="skill-category">
+        <strong>Backend & Cloud</strong>
+        <span>Spring Boot, RabbitMQ, REST APIs, Docker</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Extracurricular Activities</h2>
+    <ul>
+      <li>Usher at GUC Employment Fair (2023, 2024, 2025) & Startup Job Fair (2022, 2023)</li>
+      <li>Associate in Events Management Team at TEDxGUC</li>
+      <li>Usher at GUC Graduation Events (2023, 2025) & Photoshoot (2024)</li>
+    </ul>
+  </section>
+
+</body>
+</html>
