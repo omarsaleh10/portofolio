@@ -324,7 +324,14 @@ if (projectsSliderTrack && projectSlides.length > 0) {
   let mainSliderTimer = null;
   const totalSlides = projectSlides.length;
 
+  const isMobileLayout = () => window.innerWidth <= 768;
+
   function updateMainSlider(index) {
+    if (isMobileLayout()) {
+      projectsSliderTrack.style.transform = "";
+      return;
+    }
+
     currentProjectSlide = (index + totalSlides) % totalSlides;
 
     // Shift track
@@ -348,6 +355,7 @@ if (projectsSliderTrack && projectSlides.length > 0) {
 
   function startMainSliderAutoplay() {
     stopMainSliderAutoplay();
+    if (isMobileLayout()) return;
     mainSliderTimer = setInterval(() => {
       updateMainSlider(currentProjectSlide + 1);
     }, 7000);
@@ -360,9 +368,20 @@ if (projectsSliderTrack && projectSlides.length > 0) {
     }
   }
 
+  window.addEventListener("resize", () => {
+    if (isMobileLayout()) {
+      stopMainSliderAutoplay();
+      projectsSliderTrack.style.transform = "";
+    } else {
+      updateMainSlider(currentProjectSlide);
+      startMainSliderAutoplay();
+    }
+  });
+
   // Navigation Event Listeners
   if (prevProjectBtn) {
     prevProjectBtn.addEventListener("click", () => {
+      if (isMobileLayout()) return;
       updateMainSlider(currentProjectSlide - 1);
       startMainSliderAutoplay();
     });
@@ -370,6 +389,7 @@ if (projectsSliderTrack && projectSlides.length > 0) {
 
   if (nextProjectBtn) {
     nextProjectBtn.addEventListener("click", () => {
+      if (isMobileLayout()) return;
       updateMainSlider(currentProjectSlide + 1);
       startMainSliderAutoplay();
     });
@@ -377,6 +397,7 @@ if (projectsSliderTrack && projectSlides.length > 0) {
 
   projectSliderDots.forEach((dot) => {
     dot.addEventListener("click", () => {
+      if (isMobileLayout()) return;
       const slideIdx = parseInt(dot.getAttribute("data-slide"), 10);
       if (!isNaN(slideIdx)) {
         updateMainSlider(slideIdx);
@@ -387,24 +408,31 @@ if (projectsSliderTrack && projectSlides.length > 0) {
 
   // Pause autoplay on mouse hover over the slider
   if (projectsSliderWrapper) {
-    projectsSliderWrapper.addEventListener("mouseenter", stopMainSliderAutoplay);
-    projectsSliderWrapper.addEventListener("mouseleave", startMainSliderAutoplay);
+    projectsSliderWrapper.addEventListener("mouseenter", () => {
+      if (!isMobileLayout()) stopMainSliderAutoplay();
+    });
+    projectsSliderWrapper.addEventListener("mouseleave", () => {
+      if (!isMobileLayout()) startMainSliderAutoplay();
+    });
   }
 
-  // Touch Swipe Support for Mobile & Tablet
+  // Touch Swipe Support for Desktop / Tablet horizontal slider
   let touchStartX = 0;
   let touchEndX = 0;
 
   projectsSliderWrapper.addEventListener("touchstart", (e) => {
+    if (isMobileLayout()) return;
     touchStartX = e.changedTouches[0].screenX;
   }, { passive: true });
 
   projectsSliderWrapper.addEventListener("touchend", (e) => {
+    if (isMobileLayout()) return;
     touchEndX = e.changedTouches[0].screenX;
     handleSwipeGesture();
   }, { passive: true });
 
   function handleSwipeGesture() {
+    if (isMobileLayout()) return;
     const swipeDistance = touchEndX - touchStartX;
     if (Math.abs(swipeDistance) > 45) {
       if (swipeDistance < 0) {
@@ -416,6 +444,8 @@ if (projectsSliderTrack && projectSlides.length > 0) {
     }
   }
 
-  // Start initial autoplay
-  startMainSliderAutoplay();
+  // Start initial autoplay if on desktop
+  if (!isMobileLayout()) {
+    startMainSliderAutoplay();
+  }
 }

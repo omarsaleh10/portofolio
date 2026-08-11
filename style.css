@@ -1506,6 +1506,56 @@ h2 {
   }
 }
 
+@media (max-width: 768px) {
+  .projects-slider-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .projects-slider-clip {
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .projects-slider-track {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transform: none !important;
+    width: 100%;
+  }
+
+  .project-slide {
+    flex: 0 0 auto;
+    width: 100%;
+    opacity: 1 !important;
+    transform: none !important;
+    padding: 0;
+  }
+
+  .standard-projects-group,
+  .standard-projects-group.grid-4,
+  .standard-projects-group.single-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .projects-slider-controls,
+  .slider-arrow {
+    display: none !important;
+  }
+
+  .project-card {
+    width: 100%;
+    min-height: auto;
+  }
+}
+
 @media (max-width: 640px) {
   .project-card.featured-project,
   #profilerProjectCard {
@@ -1513,7 +1563,7 @@ h2 {
   }
 
   .step-pills {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .phone-mockup {
