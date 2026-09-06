@@ -240,18 +240,17 @@ contactForm.addEventListener("submit", (event) => {
   contactForm.reset();
 });
 
-// Interactive Workflow Carousels for Featured Projects
+// Interactive Workflow Carousels for Featured Projects (Manual Only)
 const featuredCards = document.querySelectorAll(".featured-project");
 
 featuredCards.forEach((card) => {
   const stepPills = card.querySelectorAll(".step-pill");
   const slides = card.querySelectorAll(".carousel-slide");
-  const captionEl = card.querySelector(".phone-caption span");
-  
+  const captionEl = card.querySelector(".phone-caption span, .desktop-caption-bar .caption-text");
+
   if (stepPills.length === 0 || slides.length === 0) return;
 
   let currentStep = 0;
-  let autoTimer = null;
 
   function setActiveStep(index) {
     currentStep = index;
@@ -269,30 +268,11 @@ featuredCards.forEach((card) => {
     });
   }
 
-  function startAutoPlay() {
-    stopAutoPlay();
-    // Only auto-play if there's more than 1 step
-    if (stepPills.length > 1) {
-      autoTimer = setInterval(() => {
-        const nextStep = (currentStep + 1) % stepPills.length;
-        setActiveStep(nextStep);
-      }, 3500);
-    }
-  }
-
-  function stopAutoPlay() {
-    if (autoTimer) {
-      clearInterval(autoTimer);
-      autoTimer = null;
-    }
-  }
-
   stepPills.forEach((pill) => {
     pill.addEventListener("click", () => {
       const targetStep = parseInt(pill.getAttribute("data-step"), 10);
       if (!isNaN(targetStep)) {
         setActiveStep(targetStep);
-        startAutoPlay();
       }
     });
 
@@ -303,149 +283,81 @@ featuredCards.forEach((card) => {
       }
     });
   });
-
-  card.addEventListener("mouseenter", stopAutoPlay);
-  card.addEventListener("mouseleave", startAutoPlay);
-
-  startAutoPlay();
 });
 
-// Main Projects Showcase Slider (Hybrid Layout + Autoplay)
-const projectsSliderWrapper = document.querySelector("#projectsSliderWrapper");
-const projectsSliderTrack = document.querySelector("#projectsSliderTrack");
-const projectSlides = document.querySelectorAll(".project-slide");
-const prevProjectBtn = document.querySelector("#prevProjectBtn");
-const nextProjectBtn = document.querySelector("#nextProjectBtn");
-const projectSliderDots = document.querySelectorAll(".slider-dot");
-const projectSliderCounter = document.querySelector("#projectSliderCounter");
+// High-Resolution Lightbox Modal Controller
+const lightboxModal = document.querySelector("#imageLightbox");
+const lightboxImg = document.querySelector("#lightboxImg");
+const lightboxCaption = document.querySelector("#lightboxCaption");
+const lightboxClose = document.querySelector("#lightboxClose");
+const lightboxBackdrop = document.querySelector("#lightboxBackdrop");
+const lightboxExternalLink = document.querySelector("#lightboxExternalLink");
 
-if (projectsSliderTrack && projectSlides.length > 0) {
-  let currentProjectSlide = 0;
-  let mainSliderTimer = null;
-  const totalSlides = projectSlides.length;
+function openLightbox(src, caption, linkUrl) {
+  if (!lightboxModal || !lightboxImg) return;
+  lightboxImg.src = src;
+  if (lightboxCaption) lightboxCaption.textContent = caption || "";
 
-  const isMobileLayout = () => window.innerWidth <= 768;
-
-  function updateMainSlider(index) {
-    if (isMobileLayout()) {
-      projectsSliderTrack.style.transform = "";
-      return;
-    }
-
-    currentProjectSlide = (index + totalSlides) % totalSlides;
-
-    // Shift track
-    projectsSliderTrack.style.transform = `translateX(-${currentProjectSlide * 100}%)`;
-
-    // Update active class on slides
-    projectSlides.forEach((slide, idx) => {
-      slide.classList.toggle("active", idx === currentProjectSlide);
-    });
-
-    // Update dots
-    projectSliderDots.forEach((dot, idx) => {
-      dot.classList.toggle("active", idx === currentProjectSlide);
-    });
-
-    // Update counter
-    if (projectSliderCounter) {
-      projectSliderCounter.textContent = `0${currentProjectSlide + 1} / 0${totalSlides}`;
-    }
-  }
-
-  function startMainSliderAutoplay() {
-    stopMainSliderAutoplay();
-    if (isMobileLayout()) return;
-    mainSliderTimer = setInterval(() => {
-      updateMainSlider(currentProjectSlide + 1);
-    }, 7000);
-  }
-
-  function stopMainSliderAutoplay() {
-    if (mainSliderTimer) {
-      clearInterval(mainSliderTimer);
-      mainSliderTimer = null;
-    }
-  }
-
-  window.addEventListener("resize", () => {
-    if (isMobileLayout()) {
-      stopMainSliderAutoplay();
-      projectsSliderTrack.style.transform = "";
+  if (lightboxExternalLink) {
+    if (linkUrl) {
+      lightboxExternalLink.href = linkUrl;
+      lightboxExternalLink.style.display = "inline-flex";
     } else {
-      updateMainSlider(currentProjectSlide);
-      startMainSliderAutoplay();
-    }
-  });
-
-  // Navigation Event Listeners
-  if (prevProjectBtn) {
-    prevProjectBtn.addEventListener("click", () => {
-      if (isMobileLayout()) return;
-      updateMainSlider(currentProjectSlide - 1);
-      startMainSliderAutoplay();
-    });
-  }
-
-  if (nextProjectBtn) {
-    nextProjectBtn.addEventListener("click", () => {
-      if (isMobileLayout()) return;
-      updateMainSlider(currentProjectSlide + 1);
-      startMainSliderAutoplay();
-    });
-  }
-
-  projectSliderDots.forEach((dot) => {
-    dot.addEventListener("click", () => {
-      if (isMobileLayout()) return;
-      const slideIdx = parseInt(dot.getAttribute("data-slide"), 10);
-      if (!isNaN(slideIdx)) {
-        updateMainSlider(slideIdx);
-        startMainSliderAutoplay();
-      }
-    });
-  });
-
-  // Pause autoplay on mouse hover over the slider
-  if (projectsSliderWrapper) {
-    projectsSliderWrapper.addEventListener("mouseenter", () => {
-      if (!isMobileLayout()) stopMainSliderAutoplay();
-    });
-    projectsSliderWrapper.addEventListener("mouseleave", () => {
-      if (!isMobileLayout()) startMainSliderAutoplay();
-    });
-  }
-
-  // Touch Swipe Support for Desktop / Tablet horizontal slider
-  let touchStartX = 0;
-  let touchEndX = 0;
-
-  projectsSliderWrapper.addEventListener("touchstart", (e) => {
-    if (isMobileLayout()) return;
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
-
-  projectsSliderWrapper.addEventListener("touchend", (e) => {
-    if (isMobileLayout()) return;
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipeGesture();
-  }, { passive: true });
-
-  function handleSwipeGesture() {
-    if (isMobileLayout()) return;
-    const swipeDistance = touchEndX - touchStartX;
-    if (Math.abs(swipeDistance) > 45) {
-      if (swipeDistance < 0) {
-        updateMainSlider(currentProjectSlide + 1);
-      } else {
-        updateMainSlider(currentProjectSlide - 1);
-      }
-      startMainSliderAutoplay();
+      lightboxExternalLink.style.display = "none";
     }
   }
 
-  // Start initial autoplay if on desktop
-  if (!isMobileLayout()) {
-    startMainSliderAutoplay();
-  }
+  lightboxModal.classList.add("open");
+  lightboxModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
 }
+
+function closeLightbox() {
+  if (!lightboxModal) return;
+  lightboxModal.classList.remove("open");
+  lightboxModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+if (lightboxModal) {
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxBackdrop) lightboxBackdrop.addEventListener("click", closeLightbox);
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightboxModal.classList.contains("open")) {
+      closeLightbox();
+    }
+  });
+
+  // Attach click-to-expand to all mockup screens
+  featuredCards.forEach((card) => {
+    const screens = card.querySelectorAll(".desktop-screen, .phone-screen");
+    const expandBtn = card.querySelector(".lightbox-trigger-btn");
+    const liveLinkEl = card.querySelector("a.project-link.primary");
+    const liveUrl = liveLinkEl ? liveLinkEl.getAttribute("href") : null;
+
+    function triggerActiveSlide() {
+      const activeSlide = card.querySelector(".carousel-slide.active") || card.querySelector(".carousel-slide") || card.querySelector("img");
+      if (activeSlide) {
+        openLightbox(
+          activeSlide.getAttribute("src"),
+          activeSlide.getAttribute("data-caption") || activeSlide.getAttribute("alt"),
+          liveUrl
+        );
+      }
+    }
+
+    screens.forEach((screen) => {
+      screen.addEventListener("click", triggerActiveSlide);
+    });
+
+    if (expandBtn) {
+      expandBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        triggerActiveSlide();
+      });
+    }
+  });
+}
+
+
