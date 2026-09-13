@@ -230,15 +230,69 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   window.addEventListener("resize", initParticles);
 }
 
-// Frontend-only contact form feedback
+// Contact form submission via FormSubmit.co
 const contactForm = document.querySelector("#contactForm");
 const formNote = document.querySelector("#formNote");
+const contactSubmitBtn = document.querySelector("#contactSubmitBtn");
 
-contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  formNote.textContent = "Message preview captured. Connect this form to an email service when ready.";
-  contactForm.reset();
-});
+if (contactForm && formNote) {
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const submitBtnText = contactSubmitBtn ? (contactSubmitBtn.querySelector(".btn-text") || contactSubmitBtn) : null;
+    const originalText = submitBtnText ? submitBtnText.textContent : "Send Message";
+
+    if (contactSubmitBtn) {
+      contactSubmitBtn.disabled = true;
+      if (submitBtnText) submitBtnText.textContent = "Sending...";
+    }
+
+    formNote.className = "form-note";
+    formNote.textContent = "";
+
+    const formData = new FormData(contactForm);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/osaleh369@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          message: data.message,
+          _subject: `Portfolio Contact from ${data.name}`,
+          _template: "table",
+          _captcha: "false"
+        }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok && (result.success === "true" || result.success === true)) {
+        formNote.classList.add("success");
+        formNote.textContent = "✓ Thank you! Your message has been sent directly to Omar.";
+        contactForm.reset();
+      } else if (result.message && result.message.toLowerCase().includes("activate")) {
+        formNote.classList.add("warning");
+        formNote.textContent = "Please check osaleh369@gmail.com to confirm the one-time FormSubmit activation link!";
+      } else {
+        throw new Error(result.message || "Failed to deliver message");
+      }
+    } catch (err) {
+      formNote.classList.add("error");
+      formNote.textContent = "Couldn't send automatically. You can email directly at osaleh369@gmail.com";
+    } finally {
+      if (contactSubmitBtn) {
+        contactSubmitBtn.disabled = false;
+        if (submitBtnText) submitBtnText.textContent = originalText;
+      }
+    }
+  });
+}
 
 // Interactive Workflow Carousels for Featured Projects (Manual Only)
 const featuredCards = document.querySelectorAll(".featured-project");

@@ -600,7 +600,10 @@
             <span>Cairo, Egypt</span>
           </div>
         </div>
-        <form class="contact-form glass-card reveal" id="contactForm">
+        <form class="contact-form glass-card reveal" id="contactForm" action="https://formsubmit.co/osaleh369@gmail.com" method="POST">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
           <label>
             Name
             <input type="text" name="name" placeholder="Your name" required />
@@ -613,7 +616,9 @@
             Message
             <textarea name="message" rows="5" placeholder="Tell Omar about the opportunity..." required></textarea>
           </label>
-          <button class="btn primary" type="submit">Send Message</button>
+          <button class="btn primary" id="contactSubmitBtn" type="submit">
+            <span class="btn-text">Send Message</span>
+          </button>
           <p class="form-note" id="formNote" role="status"></p>
         </form>
       </div>
