@@ -5,39 +5,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Omar Saleh portfolio - computer science student, frontend developer, full stack developer, and AI systems builder." />
-  <title>Omar Saleh | Software Engineer Portfolio</title>
+    content="Omar Saleh, Computer Science & Engineering student, Frontend & Full Stack Developer, and AI Systems Builder. Explore live Next.js builds, interactive systems, and engineering case studies." />
+  <meta name="theme-color" content="#04060c" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Omar Saleh | Software Engineer Portfolio" />
+  <meta property="og:description"
+    content="Frontend & Full Stack Developer building polished web products, scalable interfaces, and AI-powered systems." />
+  <meta property="og:image" content="assets/ai-ecom-1-search.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%2328d7ff' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2328d7ff' font-family='monospace' font-weight='800' font-size='26'%3EOS%3C/text%3E%3C/svg%3E" />
+
+  <title>Omar Saleh | Software Engineer &amp; Full Stack Developer</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <div class="loader" aria-label="Loading portfolio">
-    <div class="loader-ring"></div>
-    <span>Initializing Omar.dev</span>
-  </div>
-
-  <div class="cursor-glow" aria-hidden="true"></div>
+  <!-- Ambient Visual Layers -->
   <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-blob aurora-1"></div>
+    <div class="aurora-blob aurora-2"></div>
+    <div class="aurora-blob aurora-3"></div>
+  </div>
   <div class="site-grid" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
 
   <!-- Header / Navigation -->
   <header class="header" id="header">
     <nav class="nav container" aria-label="Primary navigation">
       <a class="logo" href="#home" aria-label="Omar Saleh home">
-        <span class="logo-mark">OS</span>
-        <span>Omar Saleh</span>
+        <span class="logo-mark" aria-hidden="true">OS</span>
+        <span class="logo-text">Omar Saleh<span class="logo-dot">.</span></span>
       </a>
-
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
@@ -46,200 +57,511 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a class="nav-resume-btn" href="assets/Omar_Saleh_CV.pdf" download="Omar_Saleh_CV.pdf" target="_blank"><span
-              class="btn-icon">📄</span> CV</a></li>
+        <li class="nav-mobile-only">
+          <a class="nav-resume-btn" href="assets/Omar_Saleh_CV.pdf?v=2" download="Omar_Saleh_CV.pdf" target="_blank"
+            rel="noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            Download CV
+          </a>
+        </li>
       </ul>
+
+      <div class="nav-right">
+        <a class="nav-resume-btn nav-desktop-only" href="assets/Omar_Saleh_CV.pdf?v=2" download="Omar_Saleh_CV.pdf"
+          target="_blank" rel="noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>CV</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"
+          aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
+
+    <!-- Scroll Reading Progress Bar -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
     <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- ================================================================
+         HERO SECTION
+         ================================================================ -->
     <section class="hero section" id="home">
       <div class="hero-content container">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Software engineer</p>
-          <h1>Omar Saleh</h1>
-          <div class="hero-titles" aria-label="Professional titles">
-            <span>Computer Science &amp; Engineering Student</span>
-            <span>Frontend &amp; Full Stack Developer</span>
+        <div class="hero-copy">
+          <h1 class="hero-title hero-enter" style="--delay: 40ms">
+            Omar <span class="gradient-text">Saleh</span>
+          </h1>
+
+          <div class="hero-titles hero-enter" style="--delay: 140ms" aria-label="Professional titles">
+            <span>Software Engineer</span>
+
+
           </div>
-          <p class="hero-intro">
-            Building polished web products, scalable interfaces, and AI-powered systems with a practical engineering
-            mindset.
+
+          <p class="hero-intro hero-enter" style="--delay: 200ms">
+            Building polished web apps, clean interfaces, and AI systems with a practical engineering mindset, from
+            production Next.js platforms to computer vision and distributed backends.
           </p>
-          <div class="typing-line">
-            <span>Focused on</span>
-            <strong id="typingText"></strong>
+
+          <div class="typing-line hero-enter" style="--delay: 250ms">
+            <span class="typing-prefix">&gt; Focused on</span>
+            <strong id="typingText">frontend engineering</strong>
             <span class="caret" aria-hidden="true"></span>
           </div>
 
-          <div class="hero-actions">
-            <a class="btn primary" href="#projects">View Projects</a>
-            <a class="btn secondary" href="assets/Omar_Saleh_CV.pdf" download="Omar_Saleh_CV.pdf" target="_blank">
-              <span class="btn-icon">📥</span> Download Resume
+          <div class="hero-actions hero-enter" style="--delay: 310ms">
+            <a class="btn primary magnetic" href="#projects">
+              <span>Explore Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
             </a>
-            <a class="btn outline" href="#contact">Contact Me</a>
+
+            <a class="btn secondary magnetic" href="assets/Omar_Saleh_CV.pdf?v=2" download="Omar_Saleh_CV.pdf"
+              target="_blank" rel="noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download Resume</span>
+            </a>
+
+            <button class="btn outline magnetic" type="button" data-copy-email="osaleh369@gmail.com">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copy Email</span>
+            </button>
           </div>
 
-          <div class="socials" aria-label="Social links">
-            <a href="mailto:osaleh369@gmail.com" aria-label="Email Omar">
-              <span>✉</span>
+          <div class="socials hero-enter" style="--delay: 360ms" aria-label="Social links">
+            <a class="social-btn magnetic" href="https://www.linkedin.com/in/omar-saleh-018793378" target="_blank"
+              rel="noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span>LinkedIn</span>
             </a>
-            <a href="https://github.com/omarsaleh10" target="_blank" rel="noreferrer" aria-label="GitHub profile">
-              <span>GH</span>
+
+            <a class="social-btn magnetic" href="https://github.com/omarsaleh10" target="_blank" rel="noreferrer"
+              aria-label="GitHub profile" title="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a class="social-btn magnetic" href="mailto:osaleh369@gmail.com" aria-label="Email Omar" title="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span>Email</span>
             </a>
           </div>
         </div>
 
-        <div class="hero-panel reveal">
-          <div class="terminal-card">
+        <!-- Interactive Live Terminal + Stats Panel -->
+        <div class="hero-panel hero-enter" style="--delay: 220ms">
+          <div class="terminal-card spotlight-card tilt-card" id="interactiveTerminal">
             <div class="terminal-top">
-              <span></span>
-              <span></span>
-              <span></span>
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="terminal-title">omar@dev: zsh</span>
+              <span class="terminal-badge">interactive</span>
             </div>
-            <div class="terminal-body">
-              <p><span class="prompt">$</span> npm run build-profile</p>
-              <p class="code-line">compiling: frontend systems</p>
-              <p class="code-line">integrating: AI workflows</p>
-              <p class="code-line">shipping: polished UX</p>
-              <p class="success">ready for opportunities ✓</p>
+
+            <div class="terminal-output" id="terminalOutput" role="log" aria-live="polite">
+              <!-- Populated by boot animation & interactive commands -->
+            </div>
+
+            <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+              <label class="sr-only" for="terminalInput">Run terminal command</label>
+              <span class="prompt" aria-hidden="true">omar@dev ~ %</span>
+              <input type="text" id="terminalInput" placeholder="type 'help' or click a command..."
+                spellcheck="false" />
+            </form>
+
+            <div class="terminal-chips" aria-label="Quick terminal commands">
+              <button type="button" data-cmd="whoami">whoami</button>
+              <button type="button" data-cmd="skills">skills</button>
+              <button type="button" data-cmd="projects">projects</button>
+              <button type="button" data-cmd="experience">experience</button>
+              <button type="button" data-cmd="cv">cv</button>
+              <button type="button" data-cmd="clear">clear</button>
             </div>
           </div>
 
           <div class="stats-grid">
-            <div class="stat-card">
-              <strong data-count="7">0</strong>
-              <span>Projects</span>
+            <div class="stat-card spotlight-card">
+              <strong data-count="7" data-suffix="+">0</strong>
+              <span>Shipped Projects</span>
             </div>
-            <div class="stat-card">
-              <strong data-count="3">0</strong>
-              <span>Internships</span>
+            <div class="stat-card spotlight-card">
+              <strong data-count="3" data-suffix="">0</strong>
+              <span>Industry Roles</span>
             </div>
-            <div class="stat-card">
-              <strong data-count="20">0</strong>
-              <span>Technologies</span>
+            <div class="stat-card spotlight-card">
+              <strong data-count="20" data-suffix="+">0</strong>
+              <span>Core Technologies</span>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- Subtle Scroll Cue -->
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About section">
+        <span class="scroll-cue-mouse" aria-hidden="true">
+          <span class="scroll-cue-wheel"></span>
+        </span>
+        <span>Scroll</span>
+      </a>
     </section>
 
-    <!-- About Section -->
+    <!-- ================================================================
+         ABOUT BENTO GRID + TECH STACK MARQUEE
+         ================================================================ -->
     <section class="section" id="about">
-      <div class="container split-section">
+      <div class="container">
         <div class="section-heading reveal">
-          <p class="eyebrow">About</p>
-          <h2>Engineering clean interfaces for real-world systems.</h2>
+          <p class="eyebrow scramble-text" data-text="01 // About">01 // About</p>
+          <h2>Engineering clean interfaces for real products.</h2>
         </div>
-        <div class="glass-card about-card reveal">
-          <p>
-            I am a Computer Science and Engineering student passionate about frontend engineering, full stack
-            development, AI-powered applications, and software systems. I have experience building real-world web
-            applications and modern interactive solutions, with a strong interest in turning technical ideas into
-            polished, usable products.
-          </p>
-          <div class="about-pills">
-            <span>Frontend Engineering</span>
-            <span>Full Stack Development</span>
-            <span>AI Applications</span>
-            <span>Software Systems</span>
+
+        <div class="bento-grid">
+          <!-- Main Bio Card -->
+          <article class="bento-card bento-bio spotlight-card reveal">
+            <div class="bento-label">Overview</div>
+            <p class="bento-lead">
+              I'm a Computer Science and Engineering student at the <strong>German University in Cairo</strong> focused
+              on frontend development, full stack architecture, and AI applications.
+            </p>
+            <p>
+              Across production Next.js ERP workflows at <strong>Revival</strong>, React e-commerce development at
+              <strong>Robusta Technology Group</strong>, and enterprise IT work at <strong>BP</strong>, I've focused on
+              turning technical requirements into fast, intuitive, and reliable software.
+            </p>
+            <div class="about-pills">
+              <span>Frontend Engineering</span>
+              <span>Full Stack Architecture</span>
+              <span>AI &amp; RAG Systems</span>
+              <span>Computer Vision</span>
+            </div>
+          </article>
+
+          <!-- Engineering Principles -->
+          <article class="bento-card bento-principles spotlight-card reveal" style="--stagger: 140ms">
+            <div class="bento-label">How I Build</div>
+            <ul class="principles-list">
+              <li>
+                <span class="principle-num">01</span>
+                <div>
+                  <strong>Thoughtful UI</strong>
+                  <p>Smooth interactions, accessibility, and responsive layouts built in from the start.</p>
+                </div>
+              </li>
+              <li>
+                <span class="principle-num">02</span>
+                <div>
+                  <strong>Full stack ownership</strong>
+                  <p>Comfortable across Next.js frontends, REST and microservice backends, Docker, and AI pipelines.</p>
+                </div>
+              </li>
+              <li>
+                <span class="principle-num">03</span>
+                <div>
+                  <strong>Fast by default</strong>
+                  <p>Clean structure, smooth animations, and dependable performance across devices.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Infinite Tech Marquee -->
+          <div class="bento-card bento-marquee spotlight-card reveal" style="--stagger: 200ms"
+            aria-label="Core engineering technologies">
+            <div class="marquee-header">
+              <span class="bento-label">Daily Stack &amp; Ecosystem</span>
+              <span class="marquee-hint">Hover to pause · Click any skill below to filter projects</span>
+            </div>
+            <div class="marquee-track">
+              <div class="marquee-content">
+                <span>Next.js</span><span>React</span><span>JavaScript (ES6+)</span><span>Tailwind CSS</span>
+                <span>HTML5 / CSS3</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
+                <span>Python</span><span>FastAPI</span><span>Java</span><span>Spring Boot</span>
+                <span>Docker</span><span>RabbitMQ</span><span>RAG &amp; LangChain</span><span>Knowledge Graphs</span>
+                <span>OpenCV</span><span>PyQt</span><span>SQL</span><span>VHDL</span>
+              </div>
+              <div class="marquee-content" aria-hidden="true">
+                <span>Next.js</span><span>React</span><span>JavaScript (ES6+)</span><span>Tailwind CSS</span>
+                <span>HTML5 / CSS3</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
+                <span>Python</span><span>FastAPI</span><span>Java</span><span>Spring Boot</span>
+                <span>Docker</span><span>RabbitMQ</span><span>RAG &amp; LangChain</span><span>Knowledge Graphs</span>
+                <span>OpenCV</span><span>PyQt</span><span>SQL</span><span>VHDL</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- ================================================================
+         SKILLS SECTION (Interactive: Click to Highlight Projects)
+         ================================================================ -->
     <section class="section" id="skills">
       <div class="container">
         <div class="section-heading centered reveal">
-          <p class="eyebrow">Skills</p>
+          <p class="eyebrow scramble-text" data-text="02 // Skills">02 // Skills</p>
           <h2>Modern engineering toolkit.</h2>
+          <p class="section-sub">Click any skill pill to filter and jump straight to projects built with it.</p>
         </div>
+
         <div class="skills-grid">
-          <article class="skill-group reveal">
-            <h3>Programming Languages</h3>
+          <article class="skill-group spotlight-card reveal" style="--stagger: 0ms">
+            <div class="skill-group-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </span>
+              <h3>Programming Languages</h3>
+            </div>
             <div class="skill-list">
-              <span>Python</span><span>Java</span><span>JavaScript</span><span>C</span><span>C++</span><span>SQL</span>
+              <button type="button" class="skill-pill" data-skill="python">Python</button>
+              <button type="button" class="skill-pill" data-skill="java">Java</button>
+              <button type="button" class="skill-pill" data-skill="javascript">JavaScript</button>
+              <button type="button" class="skill-pill" data-skill="typescript">TypeScript</button>
+              <button type="button" class="skill-pill" data-skill="c">C / C++</button>
+              <button type="button" class="skill-pill" data-skill="sql">SQL</button>
+              <button type="button" class="skill-pill" data-skill="vhdl">VHDL</button>
             </div>
           </article>
-          <article class="skill-group reveal">
-            <h3>Frontend Development</h3>
+
+          <article class="skill-group spotlight-card reveal" style="--stagger: 80ms">
+            <div class="skill-group-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <line x1="3" y1="9" x2="21" y2="9" />
+                  <line x1="9" y1="21" x2="9" y2="9" />
+                </svg>
+              </span>
+              <h3>Frontend Development</h3>
+            </div>
             <div class="skill-list">
-              <span>HTML</span><span>CSS</span><span>Tailwind CSS</span><span>React</span><span>Next.js</span>
+              <button type="button" class="skill-pill" data-skill="next.js">Next.js</button>
+              <button type="button" class="skill-pill" data-skill="react">React</button>
+              <button type="button" class="skill-pill" data-skill="tailwind">Tailwind CSS</button>
+              <button type="button" class="skill-pill" data-skill="html">HTML5</button>
+              <button type="button" class="skill-pill" data-skill="css">Modern CSS</button>
             </div>
           </article>
-          <article class="skill-group reveal">
-            <h3>Backend &amp; Full Stack</h3>
+
+          <article class="skill-group spotlight-card reveal" style="--stagger: 160ms">
+            <div class="skill-group-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </span>
+              <h3>Backend &amp; Full Stack</h3>
+            </div>
             <div class="skill-list">
-              <span>MERN Stack</span><span>Database Integration</span><span>REST APIs</span><span>Docker</span>
+              <button type="button" class="skill-pill" data-skill="mern">MERN Stack</button>
+              <button type="button" class="skill-pill" data-skill="spring boot">Spring Boot</button>
+              <button type="button" class="skill-pill" data-skill="docker">Docker</button>
+              <button type="button" class="skill-pill" data-skill="rabbitmq">RabbitMQ</button>
+              <button type="button" class="skill-pill" data-skill="rest">REST APIs</button>
+              <button type="button" class="skill-pill" data-skill="database">Databases</button>
             </div>
           </article>
-          <article class="skill-group reveal">
-            <h3>AI &amp; Other Technologies</h3>
+
+          <article class="skill-group spotlight-card reveal" style="--stagger: 240ms">
+            <div class="skill-group-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z" />
+                  <circle cx="9" cy="14" r="1" />
+                  <circle cx="15" cy="14" r="1" />
+                </svg>
+              </span>
+              <h3>AI, Vision &amp; Systems</h3>
+            </div>
             <div class="skill-list">
-              <span>RAG Systems</span><span>Knowledge Graphs</span><span>Image Processing</span><span>GUI
-                Development</span><span>VHDL</span>
+              <button type="button" class="skill-pill" data-skill="rag">RAG Systems</button>
+              <button type="button" class="skill-pill" data-skill="knowledge graph">Knowledge Graphs</button>
+              <button type="button" class="skill-pill" data-skill="ai">AI Assistants</button>
+              <button type="button" class="skill-pill" data-skill="opencv">Image Processing</button>
+              <button type="button" class="skill-pill" data-skill="gui">PyQt GUI</button>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Experience Timeline Section -->
+    <!-- ================================================================
+         EXPERIENCE TIMELINE (Scroll-Filling Progress Beam)
+         ================================================================ -->
     <section class="section" id="experience">
       <div class="container">
         <div class="section-heading centered reveal">
-          <p class="eyebrow">Experience</p>
-          <h2>Internship work across product, frontend, and IT systems.</h2>
+          <p class="eyebrow scramble-text" data-text="03 // Experience">03 // Experience</p>
+          <h2>Production work across frontend, ERP, and enterprise IT.</h2>
         </div>
-        <div class="timeline">
+
+        <div class="timeline" id="experienceTimeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-beam" id="timelineBeam"></div>
+          </div>
+
           <article class="timeline-item reveal">
-            <div class="timeline-date">Aug 2025 - September 2025</div>
-            <div class="timeline-card">
-              <h3>Frontend Engineer Part Time <span>Revival</span></h3>
+            <div class="timeline-date">Aug 2025 to Nov 2025</div>
+            <div class="timeline-card spotlight-card">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-head">
+                <div>
+                  <h3>Frontend Engineer <span class="role-badge">Part Time / Intern</span></h3>
+                  <p class="timeline-company">Revival</p>
+                </div>
+              </div>
               <p>
-                Part-time frontend engineering work contributing to Next.js interfaces for an ERP system, focusing on
-                component implementation, product workflows, and reliable UI delivery.
+                Contributed to enterprise ERP web applications using Next.js and TypeScript, building fast dashboard
+                modules and integrating RESTful APIs with cross functional teams.
               </p>
+              <div class="mini-tags">
+                <span>Next.js</span><span>TypeScript</span><span>ERP Dashboards</span><span>REST APIs</span>
+              </div>
             </div>
           </article>
+
           <article class="timeline-item reveal">
-            <div class="timeline-date">2024</div>
-            <div class="timeline-card">
-              <h3>Frontend Intern <span>Robusta Technology Group</span></h3>
+            <div class="timeline-date">Jul 2024 to Aug 2024</div>
+            <div class="timeline-card spotlight-card">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-head">
+                <div>
+                  <h3>Frontend Intern</h3>
+                  <p class="timeline-company">Robusta Technology Group (RTG)</p>
+                </div>
+              </div>
               <p>
-                Worked on e-commerce frontend development with React-based implementation, responsive UI patterns, and
-                collaborative delivery inside a professional engineering team.
+                Built a responsive React storefront inside the frontend engineering team, focusing on reusable UI
+                components, modern state management, and agile Git workflows.
               </p>
+              <div class="mini-tags">
+                <span>React.js</span><span>E-Commerce</span><span>Responsive UI</span><span>Agile Delivery</span>
+              </div>
             </div>
           </article>
+
           <article class="timeline-item reveal">
-            <div class="timeline-date">2023</div>
-            <div class="timeline-card">
-              <h3>IT Intern <span>British Petroleum (BP)</span></h3>
+            <div class="timeline-date">Aug 2023</div>
+            <div class="timeline-card spotlight-card">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-head">
+                <div>
+                  <h3>IT Intern</h3>
+                  <p class="timeline-company">British Petroleum (BP)</p>
+                </div>
+              </div>
               <p>
-                Shadowed IT department operations and gained exposure to Power Apps, business technology workflows,
-                and enterprise support processes.
+                Interned in the corporate IT department, working with engineers on internal workflow automation and
+                business applications using Microsoft Power Apps.
               </p>
+              <div class="mini-tags">
+                <span>Power Apps</span><span>Enterprise IT</span><span>Workflow Automation</span>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- ================================================================
+         PROJECTS SECTION (Filterable Flagships + Archive + Case Studies)
+         ================================================================ -->
     <section class="section" id="projects">
-      <div class="container">
+      <div class="container projects-container">
         <div class="section-heading centered reveal">
-          <p class="eyebrow">Projects</p>
+          <p class="eyebrow scramble-text" data-text="04 // Projects">04 // Projects</p>
           <h2>Interactive builds with product thinking.</h2>
+          <p class="section-sub">Inspect interactive workflows, open full-resolution previews, or read the engineering
+            case study for each build.</p>
         </div>
+
+        <!-- Category Filter Bar with Gliding Indicator -->
+        <div class="filter-bar-wrap reveal">
+          <div class="filter-bar" id="projectFilterBar" role="tablist" aria-label="Filter projects by category">
+            <div class="filter-glider" id="filterGlider" aria-hidden="true"></div>
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">
+              All Builds <span class="filter-count">7</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="frontend">
+              Frontend &amp; Web <span class="filter-count">3</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ai">
+              AI &amp; Vision <span class="filter-count">3</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="systems">
+              Backend &amp; Hardware <span class="filter-count">2</span>
+            </button>
+          </div>
+
+          <div class="active-skill-banner" id="activeSkillBanner" hidden>
+            <span>Filtering by skill: <strong id="activeSkillName"></strong></span>
+            <button type="button" id="clearSkillFilter">Clear filter ×</button>
+          </div>
+        </div>
+
         <!-- 1. Flagship Interactive Showcases -->
-        <div class="featured-showcases">
-          <!-- Featured Showcase 1: Tablyet Fool -->
-          <article class="project-card featured-project reveal" id="tablyetProjectCard">
+        <div class="featured-showcases" id="featuredShowcases">
+
+          <!-- Featured Showcase 01: Tablyet Fool -->
+          <article class="project-card featured-project tablyet-card spotlight-card reveal" id="tablyetProjectCard"
+            data-project-id="tablyet" data-categories="frontend"
+            data-skills="next.js react javascript typescript tailwind html css database rest">
             <div class="flagship-top-row">
               <div class="project-top">
                 <span class="project-icon">01</span>
@@ -249,18 +571,35 @@
                 </div>
               </div>
               <div class="project-actions">
-                <a href="https://tablyetfool.vercel.app/" target="_blank" rel="noreferrer" class="project-link primary">Live Demo ↗</a>
+                <button type="button" class="project-link secondary case-study-trigger" data-case-study="tablyet">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                  Case Study
+                </button>
+                <a href="https://tablyetfool.vercel.app/" target="_blank" rel="noreferrer" class="project-link primary">
+                  Live Demo
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </a>
               </div>
             </div>
 
             <div class="project-info">
-              <p>Next.js web application reimagining Suhoor table reservations for Ramadan Nights. Built with a responsive
-                multi-step booking wizard, live slot availability, party size controls, and instant confirmation.
-              </p>
+              <p>Next.js web application reimagining Suhoor table reservations for Ramadan Nights. Built with a
+                responsive multi-step booking wizard, live slot availability, party size controls, and instant
+                confirmation.</p>
 
-              <!-- Interactive Step Showcase Tabs -->
               <div class="workflow-steps" aria-label="Interactive workflow step tabs">
-                <p class="workflow-title">Explore App Workflow:</p>
+                <div class="workflow-steps-header">
+                  <p class="workflow-title">Explore App Workflow</p>
+                  <span class="workflow-hint">Hover or click steps</span>
+                </div>
                 <div class="step-pills">
                   <button class="step-pill active" data-step="0" type="button">
                     <span class="pill-num">01</span>
@@ -282,34 +621,39 @@
               </div>
 
               <div class="tags">
-                <span>Next.js</span><span>React</span><span>Multi-Step UX</span><span>Reservations</span><span>Database Integration</span>
+                <span>Next.js</span><span>React</span><span>Multi-Step UX</span><span>Reservations</span><span>Database
+                  Integration</span>
               </div>
             </div>
 
-            <!-- Single Mobile Phone Mockup Viewport -->
+            <!-- Mobile Phone Mockup Viewport (Same Images Preserved) -->
             <div class="phone-mockup-wrapper">
-              <div class="phone-mockup">
-                <div class="phone-notch"></div>
-                <div class="phone-screen">
+              <div class="phone-mockup tilt-card">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen" role="button" tabindex="0"
+                  aria-label="Inspect Tablyet Fool screenshot full size" title="Click to inspect full size">
                   <img src="assets/tablyet-step1.png" alt="Tablyet Fool - Step 1: Select Night"
-                    class="carousel-slide active" data-index="0" data-caption="Step 1: Choose Your Night" />
-                  <img src="assets/tablyet-step2.png" alt="Tablyet Fool - Step 2: Select Time"
-                    class="carousel-slide" data-index="1" data-caption="Step 2: Select Time Slot" />
-                  <img src="assets/tablyet-step3.png" alt="Tablyet Fool - Step 3: Party Size"
-                    class="carousel-slide" data-index="2" data-caption="Step 3: Select Party Size" />
-                  <img src="assets/tablyet-step4.png" alt="Tablyet Fool - Step 4: Final Booking"
-                    class="carousel-slide" data-index="3" data-caption="Step 4: Final Confirmation" />
+                    class="carousel-slide active" data-index="0" data-caption="Step 1: Choose Your Night" loading="lazy"
+                    decoding="async" />
+                  <img src="assets/tablyet-step2.png" alt="Tablyet Fool - Step 2: Select Time" class="carousel-slide"
+                    data-index="1" data-caption="Step 2: Select Time Slot" loading="lazy" decoding="async" />
+                  <img src="assets/tablyet-step3.png" alt="Tablyet Fool - Step 3: Party Size" class="carousel-slide"
+                    data-index="2" data-caption="Step 3: Select Party Size" loading="lazy" decoding="async" />
+                  <img src="assets/tablyet-step4.png" alt="Tablyet Fool - Step 4: Final Booking" class="carousel-slide"
+                    data-index="3" data-caption="Step 4: Final Confirmation" loading="lazy" decoding="async" />
                 </div>
                 <div class="phone-caption">
-                  <span id="carouselCaption">Step 1: Choose Your Night</span>
+                  <span>Step 1: Choose Your Night</span>
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- Featured Showcase 2: AI E-Commerce Platform -->
-          <article class="project-card featured-project flagship-stacked reveal" id="aiEcommerceProjectCard">
-            <div class="project-info flagship-stacked-info">
+          <!-- Featured Showcase 02: AI E-Commerce Platform -->
+          <article class="project-card featured-project flagship-stacked spotlight-card reveal"
+            id="aiEcommerceProjectCard" data-project-id="ai-ecommerce" data-categories="frontend ai"
+            data-skills="next.js react javascript typescript tailwind html css ai rest">
+            <div class="flagship-stacked-info">
               <div class="flagship-top-row">
                 <div class="project-top">
                   <span class="project-icon">02</span>
@@ -319,21 +663,40 @@
                   </div>
                 </div>
                 <div class="project-actions">
-                  <a href="https://ai-e-commerce-portofolio.vercel.app/" target="_blank" rel="noreferrer" class="project-link primary">Live Demo ↗</a>
+                  <button type="button" class="project-link secondary case-study-trigger"
+                    data-case-study="ai-ecommerce">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                    Case Study
+                  </button>
+                  <a href="https://ai-e-commerce-portofolio.vercel.app/" target="_blank" rel="noreferrer"
+                    class="project-link primary">
+                    Live Demo
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </a>
                 </div>
               </div>
 
-              <p class="flagship-desc">Next.js full-stack clothing storefront featuring natural language semantic search and an interactive conversational AI shopping assistant. Customers can converse in plain English to receive tailored outfit recommendations with real-time pricing and direct cart integration.</p>
+              <p class="flagship-desc">Next.js full-stack clothing storefront featuring natural language semantic search
+                and an interactive conversational AI shopping assistant. Customers can converse in plain English to
+                receive tailored outfit recommendations with real-time pricing and direct cart integration.</p>
 
-              <div class="flagship-meta-row">
-                <div class="tags">
-                  <span>Next.js</span><span>React</span><span>Semantic Search</span><span>AI Assistant</span><span>Tailwind CSS</span><span>E-Commerce</span>
-                </div>
+              <div class="tags">
+                <span>Next.js</span><span>React</span><span>Semantic Search</span><span>AI
+                  Assistant</span><span>Tailwind
+                  CSS</span><span>E-Commerce</span>
               </div>
 
               <div class="workflow-steps" aria-label="Interactive platform showcase tabs">
                 <div class="workflow-steps-header">
-                  <p class="workflow-title">Explore Platform Features:</p>
+                  <p class="workflow-title">Explore Platform Features</p>
                   <span class="workflow-hint">Select any step below to preview</span>
                 </div>
                 <div class="step-pills flagship-pills">
@@ -357,49 +720,66 @@
               </div>
             </div>
 
-            <!-- Full-Width Desktop Mockup Viewport -->
+            <!-- Full-Width Desktop Mockup Viewport (Same Images Preserved) -->
             <div class="flagship-mockup-wrapper">
               <div class="flagship-desktop-mockup" id="aiEcomMockup">
                 <div class="desktop-header">
-                  <div class="window-dots">
+                  <div class="window-dots" aria-hidden="true">
                     <span class="dot red"></span>
                     <span class="dot yellow"></span>
                     <span class="dot green"></span>
                   </div>
                   <div class="browser-address-bar">
-                    <span class="lock-icon">🔒</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
                     <span class="address-url">https://ai-e-commerce-portofolio.vercel.app/</span>
                   </div>
-                  <button class="lightbox-trigger-btn" type="button" aria-label="View screenshot in full screen" title="View Full Screen">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="15 3 21 3 21 9"></polyline>
-                      <polyline points="9 21 3 21 3 15"></polyline>
-                      <line x1="21" y1="3" x2="14" y2="10"></line>
-                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                  <button class="lightbox-trigger-btn" type="button" aria-label="View screenshot in full screen"
+                    title="View Full Screen">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 3 21 3 21 9" />
+                      <polyline points="9 21 3 21 3 15" />
+                      <line x1="21" y1="3" x2="14" y2="10" />
+                      <line x1="3" y1="21" x2="10" y2="14" />
                     </svg>
                     <span>Expand</span>
                   </button>
                 </div>
-                <div class="desktop-screen" title="Click to inspect full size">
+                <div class="desktop-screen" role="button" tabindex="0"
+                  aria-label="Inspect AI E-Commerce screenshot full size" title="Click to inspect full size">
                   <img src="assets/ai-ecom-1-search.png" alt="Natural Language Search &amp; Semantic Storefront"
-                    class="carousel-slide active" data-index="0" data-caption="01 · Natural Search — Conversational query &amp; instant semantic product matching" />
+                    class="carousel-slide active" data-index="0"
+                    data-caption="01 · Natural Search: Conversational query &amp; instant semantic product matching"
+                    loading="lazy" decoding="async" />
                   <img src="assets/ai-ecom-2-catalog.png" alt="Catalogue with Faceted Filters &amp; Color Swatches"
-                    class="carousel-slide" data-index="1" data-caption="02 · Smart Catalog — Dynamic category facets, color swatches &amp; price range filters" />
+                    class="carousel-slide" data-index="1"
+                    data-caption="02 · Smart Catalog: Dynamic category facets, color swatches &amp; price range filters"
+                    loading="lazy" decoding="async" />
                   <img src="assets/ai-ecom-3-pdp.png" alt="Alpine Shell Jacket Product Page with Stylist Concierge"
-                    class="carousel-slide" data-index="2" data-caption="03 · Product &amp; Concierge — High-res detail page with embedded AI stylist guidance" />
+                    class="carousel-slide" data-index="2"
+                    data-caption="03 · Product &amp; Concierge: High-res detail page with embedded AI stylist guidance"
+                    loading="lazy" decoding="async" />
                   <img src="assets/ai-ecom-4-assistant.png" alt="Conversational AI Shopping Assistant Drawer"
-                    class="carousel-slide drawer-slide" data-index="3" data-caption="04 · Curated Outfits — 4-piece coordinated look ($566 total) with 1-click cart action" />
+                    class="carousel-slide drawer-slide" data-index="3"
+                    data-caption="04 · Curated Outfits: 4-piece coordinated look ($566 total) with 1-click cart action"
+                    loading="lazy" decoding="async" />
                 </div>
                 <div class="desktop-caption-bar">
-                  <span class="caption-text">01 · Natural Search — Conversational query &amp; instant semantic product matching</span>
+                  <span class="caption-text">01 · Natural Search: Conversational query &amp; instant semantic product
+                    matching</span>
                   <span class="caption-hint">Click image to inspect full size ⤢</span>
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- Featured Showcase 3: AI Laser Beam Profiler -->
-          <article class="project-card featured-project reveal" id="profilerProjectCard">
+          <!-- Featured Showcase 03: AI Laser Beam Profiler -->
+          <article class="project-card featured-project profiler-card spotlight-card reveal" id="profilerProjectCard"
+            data-project-id="profiler" data-categories="ai" data-skills="python opencv gui ai">
             <div class="project-info">
               <div class="project-top">
                 <span class="project-icon">03</span>
@@ -408,37 +788,65 @@
                   <h3>AI Laser Beam Profiler Software</h3>
                 </div>
               </div>
-              <p>Industrial beam profiling system combining a Python GUI, real-time computer vision camera software, and quantitative beam analysis tools. Implements automated centroid tracking, exposure calibration, and high-performance false-color 2D rendering.</p>
+              <p>Industrial beam profiling system combining a Python GUI, real-time computer vision camera software, and
+                quantitative beam analysis tools. Implements automated centroid tracking, exposure calibration, and
+                high-performance false-color 2D rendering.</p>
 
               <div class="workflow-steps" aria-label="Interactive workflow step tabs">
-                <p class="workflow-title">Explore Software:</p>
-                <div class="step-pills">
+                <p class="workflow-title">Explore Software</p>
+                <div class="step-pills single-pill">
                   <button class="step-pill active" data-step="0" type="button">
                     <span class="pill-num">01</span>
-                    <span class="pill-txt">AIQ Beam Pro</span>
+                    <span class="pill-txt">AIQ Beam Pro Live GUI</span>
                   </button>
                 </div>
               </div>
 
               <div class="tags">
-                <span>Python</span><span>PyQt GUI</span><span>OpenCV</span><span>Image Processing</span><span>Computer Vision</span>
+                <span>Python</span><span>PyQt GUI</span><span>OpenCV</span><span>Image Processing</span><span>Computer
+                  Vision</span>
               </div>
+
               <div class="project-actions">
+                <button type="button" class="project-link secondary case-study-trigger" data-case-study="profiler">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                  Architecture &amp; Case Study
+                </button>
                 <span class="project-badge-pill">Bachelor Project</span>
               </div>
             </div>
 
-            <!-- Desktop Mockup Viewport -->
+            <!-- Desktop Mockup Viewport (Same Image Preserved) -->
             <div class="desktop-mockup-wrapper">
-              <div class="desktop-mockup">
+              <div class="desktop-mockup tilt-card">
                 <div class="desktop-header">
-                  <span class="dot red"></span>
-                  <span class="dot yellow"></span>
-                  <span class="dot green"></span>
+                  <div class="window-dots" aria-hidden="true">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                  </div>
+                  <span class="desktop-title-bar">AIQ Beam Pro | Real-time Profiler</span>
+                  <button class="lightbox-trigger-btn" type="button" aria-label="Expand profiler screenshot"
+                    title="View Full Screen">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 3 21 3 21 9" />
+                      <polyline points="9 21 3 21 3 15" />
+                      <line x1="21" y1="3" x2="14" y2="10" />
+                      <line x1="3" y1="21" x2="10" y2="14" />
+                    </svg>
+                    <span>Expand</span>
+                  </button>
                 </div>
-                <div class="desktop-screen">
-                  <img src="assets/profiler-gui.png" alt="AI Laser Beam Profiler GUI"
-                    class="carousel-slide active" data-index="0" data-caption="Real-time AI Beam Profiling" />
+                <div class="desktop-screen" role="button" tabindex="0"
+                  aria-label="Inspect AI Laser Beam Profiler screenshot full size" title="Click to inspect full size">
+                  <img src="assets/profiler-gui.png" alt="AI Laser Beam Profiler GUI" class="carousel-slide active"
+                    data-index="0" data-caption="Real-time AI Laser Beam Profiling &amp; False-Color 2D Rendering"
+                    loading="lazy" decoding="async" />
                 </div>
                 <div class="phone-caption">
                   <span>Real-time AI Beam Profiling</span>
@@ -449,17 +857,19 @@
         </div>
 
         <!-- 2. Curated Engineering Archive Grid -->
-        <div class="archive-section reveal">
+        <div class="archive-section reveal" id="archiveSection">
           <div class="archive-header">
             <div class="archive-title">
               <p class="eyebrow">Engineering Archive</p>
               <h3>Systems, Web Applications &amp; Hardware</h3>
             </div>
+            <span class="archive-note">Click any card's Case Study for architecture details</span>
           </div>
 
           <div class="projects-grid" id="projectsGrid">
             <!-- Project 04: Scalable Microservices -->
-            <article class="project-card grid-card reveal">
+            <article class="project-card grid-card spotlight-card reveal" data-project-id="microservices"
+              data-categories="systems" data-skills="java spring boot docker rabbitmq database sql rest">
               <div class="card-content">
                 <div class="project-top">
                   <span class="project-icon">04</span>
@@ -468,18 +878,24 @@
                     <h3>Scalable Microservices &amp; Multi-Database Architecture</h3>
                   </div>
                 </div>
-                <p>Distributed backend architecture containerized with Docker. Features event-driven messaging with RabbitMQ, decoupled microservices with Spring Boot, and polyglot persistence across relational and document databases.</p>
+                <p>Distributed backend architecture containerized with Docker. Features event-driven messaging with
+                  RabbitMQ, decoupled microservices with Spring Boot, and polyglot persistence across relational and
+                  document databases.</p>
                 <div class="tags">
-                  <span>Java</span><span>Spring Boot</span><span>Docker</span><span>RabbitMQ</span><span>Microservices</span>
+                  <span>Java</span><span>Spring
+                    Boot</span><span>Docker</span><span>RabbitMQ</span><span>Microservices</span>
                 </div>
                 <div class="project-actions">
-                  <span class="project-badge-pill">Enterprise Architecture</span>
+                  <button type="button" class="project-link secondary case-study-trigger"
+                    data-case-study="microservices">Architecture ↗</button>
+                  <span class="project-badge-pill">Enterprise Backend</span>
                 </div>
               </div>
             </article>
 
             <!-- Project 05: Knowledge Graph RAG Hotel Assistant -->
-            <article class="project-card grid-card reveal">
+            <article class="project-card grid-card spotlight-card reveal" style="--stagger: 80ms"
+              data-project-id="kg-rag" data-categories="ai" data-skills="python rag knowledge graph ai rest database">
               <div class="card-content">
                 <div class="project-top">
                   <span class="project-icon">05</span>
@@ -488,18 +904,25 @@
                     <h3>Knowledge Graph RAG Hotel Assistant</h3>
                   </div>
                 </div>
-                <p>Intelligent hospitality assistant combining vector Retrieval-Augmented Generation (RAG) with structured knowledge graph querying for high-precision entity resolution and zero-hallucination room and amenity recommendations.</p>
+                <p>Intelligent hospitality assistant combining vector Retrieval-Augmented Generation (RAG) with
+                  structured knowledge graph querying for high-precision entity resolution and zero-hallucination room
+                  and amenity recommendations.</p>
                 <div class="tags">
-                  <span>Python</span><span>RAG</span><span>Knowledge Graph</span><span>LangChain</span><span>FastAPI</span>
+                  <span>Python</span><span>RAG</span><span>Knowledge
+                    Graph</span><span>LangChain</span><span>FastAPI</span>
                 </div>
                 <div class="project-actions">
+                  <button type="button" class="project-link secondary case-study-trigger"
+                    data-case-study="kg-rag">Architecture ↗</button>
                   <span class="project-badge-pill">AI System</span>
                 </div>
               </div>
             </article>
 
             <!-- Project 06: MERN Stack Website -->
-            <article class="project-card grid-card reveal">
+            <article class="project-card grid-card spotlight-card reveal" style="--stagger: 120ms"
+              data-project-id="mern" data-categories="frontend"
+              data-skills="mern react javascript rest database html css">
               <div class="card-content">
                 <div class="project-top">
                   <span class="project-icon">06</span>
@@ -508,18 +931,22 @@
                     <h3>MERN Stack Web Platform</h3>
                   </div>
                 </div>
-                <p>Full-stack web application with complete CRUD functionality, RESTful API endpoints, secure JWT authentication, and a responsive component-driven React user interface.</p>
+                <p>Full-stack web application with complete CRUD functionality, RESTful API endpoints, secure JWT
+                  authentication, and a responsive component-driven React user interface.</p>
                 <div class="tags">
                   <span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>REST APIs</span>
                 </div>
                 <div class="project-actions">
+                  <button type="button" class="project-link secondary case-study-trigger"
+                    data-case-study="mern">Architecture ↗</button>
                   <span class="project-badge-pill">Full Stack</span>
                 </div>
               </div>
             </article>
 
             <!-- Project 07: Automated Baby Feeder -->
-            <article class="project-card grid-card reveal">
+            <article class="project-card grid-card spotlight-card reveal" style="--stagger: 160ms"
+              data-project-id="baby-feeder" data-categories="systems" data-skills="vhdl c">
               <div class="card-content">
                 <div class="project-top">
                   <span class="project-icon">07</span>
@@ -528,116 +955,280 @@
                     <h3>Automated Baby Feeder</h3>
                   </div>
                 </div>
-                <p>Hardware-level automation system implemented using VHDL state machines connected to physical breadboard circuitry, optical sensors, and precision servo-controlled dispensing mechanisms.</p>
+                <p>Hardware-level automation system implemented using VHDL state machines connected to physical
+                  breadboard circuitry, optical sensors, and precision servo-controlled dispensing mechanisms.</p>
                 <div class="tags">
                   <span>VHDL</span><span>Hardware / FPGA</span><span>Sensors</span><span>Embedded Systems</span>
                 </div>
                 <div class="project-actions">
+                  <button type="button" class="project-link secondary case-study-trigger"
+                    data-case-study="baby-feeder">Architecture ↗</button>
                   <span class="project-badge-pill">Hardware Prototype</span>
                 </div>
               </div>
             </article>
           </div>
         </div>
+
+        <p class="projects-empty" id="projectsEmpty" hidden>
+          No projects match that exact filter. <button type="button" id="resetFiltersBtn">Show all 7 projects</button>
+        </p>
       </div>
     </section>
 
-    <!-- Education Section -->
+    <!-- ================================================================
+         EDUCATION SECTION
+         ================================================================ -->
     <section class="section" id="education">
       <div class="container split-section">
         <div class="section-heading reveal">
-          <p class="eyebrow">Education</p>
-          <h2>Academic foundation in computer science and engineering.</h2>
+          <p class="eyebrow scramble-text" data-text="05 // Education">05 // Education</p>
+          <h2>Academic foundation in computer science &amp; engineering.</h2>
         </div>
+
         <div class="education-stack">
-          <article class="glass-card reveal">
-            <h3>German University in Cairo (GUC)</h3>
-            <p>Bachelor of Computer Science and Engineering</p>
-            <p>Faculty of Media Engineering Technology</p>
-            <strong>Expected Graduation: 2026</strong>
+          <article class="glass-card spotlight-card edu-card reveal">
+            <div class="edu-top">
+              <div>
+                <h3>German University in Cairo (GUC)</h3>
+                <p class="edu-degree">Bachelor of Computer Science and Engineering</p>
+              </div>
+              <span class="edu-year">2021 to 2026</span>
+            </div>
+            <p>Faculty of Media Engineering Technology, specialized in software engineering, web platforms, computer
+              vision, and AI systems.</p>
+            <p class="edu-highlight"><strong>Bachelor Thesis:</strong> AI Laser Beam Profiler Software (Live Computer
+              Vision &amp; PyQt GUI)</p>
           </article>
-          <article class="glass-card reveal">
-            <h3>Egyptian British International School</h3>
-            <p>IGCSE Qualification</p>
+
+          <article class="glass-card spotlight-card edu-card reveal" style="--stagger: 100ms">
+            <div class="edu-top">
+              <div>
+                <h3>Egyptian British International School</h3>
+                <p class="edu-degree">IGCSE Qualification</p>
+              </div>
+              <span class="edu-year">8 O-Levels · 1 AS</span>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Activities Section -->
+    <!-- ================================================================
+         EXTRACURRICULAR ACTIVITIES SECTION
+         ================================================================ -->
     <section class="section" id="activities">
       <div class="container">
         <div class="section-heading centered reveal">
-          <p class="eyebrow">Activities</p>
-          <h2>Community, events, and people-facing experience.</h2>
+          <p class="eyebrow scramble-text" data-text="06 // Extracurricular Activities">06 // Extracurricular Activities
+          </p>
+          <h2>Ushering Events</h2>
         </div>
+
         <div class="activities-grid">
-          <article class="activity-card reveal"><span>Events</span>
+          <article class="activity-card spotlight-card reveal" style="--stagger: 0ms">
+            <span class="activity-tag">Events Management</span>
             <h3>TEDxGUC Events Team</h3>
+            <p>Associate organizing stage operations, speaker coordination, and attendee experience.</p>
           </article>
-          <article class="activity-card reveal"><span>Startup</span>
-            <h3>GUC Startup Job Fair Usher</h3>
+          <article class="activity-card spotlight-card reveal" style="--stagger: 70ms">
+            <span class="activity-tag">Startup · 2022, 2023</span>
+            <h3>GUC Startup Job Fair</h3>
+            <p>Supported founders, recruiters, and student candidates across busy recruiting days.</p>
           </article>
-          <article class="activity-card reveal"><span>Career</span>
+          <article class="activity-card spotlight-card reveal" style="--stagger: 140ms">
+            <span class="activity-tag">Career · 2023 to 2025</span>
             <h3>GUC Employment Fair</h3>
+            <p>Three consecutive years facilitating employer booths and career networking logistics.</p>
           </article>
-          <article class="activity-card reveal"><span>Campus</span>
+          <article class="activity-card spotlight-card reveal" style="--stagger: 210ms">
+            <span class="activity-tag">Campus · 2023, 2025</span>
             <h3>GUC Graduation Events</h3>
+            <p>Coordinated ceremony operations and guest management across campus graduation events.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- ================================================================
+         CONTACT SECTION
+         ================================================================ -->
     <section class="section contact-section" id="contact">
       <div class="container contact-grid">
         <div class="section-heading reveal">
-          <p class="eyebrow">Contact</p>
-          <h2>Let’s build something useful, fast, and beautifully engineered.</h2>
-          <div class="contact-details">
-            <a href="mailto:osaleh369@gmail.com">osaleh369@gmail.com</a>
-            <a href="tel:01200368836">01200368836</a>
-            <span>Cairo, Egypt</span>
+          <p class="eyebrow scramble-text" data-text="07 // Contact">07 // Contact</p>
+          <h2>Let’s build something fast, useful, and beautifully engineered.</h2>
+          <p class="contact-sub">
+            Looking for a Frontend, Full Stack, or Software Engineer who cares about quality and ships clean code?
+            Reach out directly or drop a message here.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-chip spotlight-card">
+              <div class="contact-chip-info">
+                <span class="contact-chip-label">Email</span>
+                <a href="mailto:osaleh369@gmail.com">osaleh369@gmail.com</a>
+              </div>
+              <button type="button" class="copy-mini-btn" data-copy-email="osaleh369@gmail.com"
+                aria-label="Copy email address">Copy</button>
+            </div>
+
+            <a class="contact-chip spotlight-card" href="https://www.linkedin.com/in/omar-saleh-018793378"
+              target="_blank" rel="noreferrer">
+              <div class="contact-chip-info">
+                <span class="contact-chip-label">LinkedIn</span>
+                <span>in/omar-saleh-018793378</span>
+              </div>
+              <span class="chip-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="contact-chip spotlight-card" href="https://github.com/omarsaleh10" target="_blank"
+              rel="noreferrer">
+              <div class="contact-chip-info">
+                <span class="contact-chip-label">GitHub</span>
+                <span>github.com/omarsaleh10</span>
+              </div>
+              <span class="chip-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <div class="contact-chip spotlight-card">
+              <div class="contact-chip-info">
+                <span class="contact-chip-label">Phone &amp; Location</span>
+                <a href="tel:+201200368836">+20 120 036 8836 · Cairo, Egypt</a>
+              </div>
+            </div>
           </div>
         </div>
-        <form class="contact-form glass-card reveal" id="contactForm">
+
+        <form class="contact-form glass-card spotlight-card reveal" id="contactForm" novalidate>
+          <div class="form-row">
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Name" autocomplete="name" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" placeholder="Email" autocomplete="email" required />
+            </label>
+          </div>
           <label>
-            Name
-            <input type="text" name="name" placeholder="Your name" required />
+            <span>Subject / Role</span>
+            <input type="text" name="subject" placeholder="Frontend Engineer Opportunity" />
           </label>
           <label>
-            Email
-            <input type="email" name="email" placeholder="you@example.com" required />
+            <span>Message</span>
+            <textarea name="message" rows="5" placeholder="Tell Me about the role, team, or project..."
+              required></textarea>
           </label>
-          <label>
-            Message
-            <textarea name="message" rows="5" placeholder="Tell Omar about the opportunity..." required></textarea>
-          </label>
-          <button class="btn primary" type="submit">Send Message</button>
-          <p class="form-note" id="formNote" role="status"></p>
+          <div class="form-footer">
+            <button class="btn primary magnetic" type="submit" id="contactSubmitBtn">
+              <span class="btn-label">Send Message</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </button>
+            <span class="form-privacy">Replies typically within 24h</span>
+          </div>
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
-
-  <!-- High-Resolution Lightbox Modal for Full View -->
-  <div id="imageLightbox" class="lightbox-modal" aria-hidden="true" role="dialog" aria-label="Screenshot zoom preview">
-    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-    <div class="lightbox-container">
-      <div class="lightbox-topbar">
-        <span id="lightboxCaption" class="lightbox-caption"></span>
-        <div class="lightbox-actions">
-          <a id="lightboxExternalLink" href="https://ai-e-commerce-portofolio.vercel.app/" target="_blank" rel="noreferrer" class="lightbox-link">Live Demo ↗</a>
-          <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close full view">&times;</button>
-        </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark small" aria-hidden="true">OS</span>
+        <strong>Omar Saleh</strong>
       </div>
-      <div class="lightbox-body">
-        <img id="lightboxImg" src="" alt="Full resolution project screenshot" />
+
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/omar-saleh-018793378" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/omarsaleh10" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="assets/Omar_Saleh_CV.pdf?v=2" download="Omar_Saleh_CV.pdf" target="_blank" rel="noreferrer">Resume</a>
       </div>
     </div>
-  </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ================================================================
+       NATIVE <dialog> 1: PROJECT ARCHITECTURE & CASE STUDY DRAWER
+       ================================================================ -->
+  <dialog id="caseStudyDrawer" class="drawer-dialog" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <span class="project-badge" id="drawerBadge">Case Study</span>
+          <h3 id="drawerTitle">Project Title</h3>
+        </div>
+        <button type="button" class="icon-close-btn" id="drawerClose" aria-label="Close case study">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="drawerBody"></div>
+
+      <div class="drawer-footer" id="drawerFooter"></div>
+    </div>
+  </dialog>
+
+  <!-- ================================================================
+       NATIVE <dialog> 3: HIGH-RESOLUTION LIGHTBOX WITH GALLERY NAV
+       ================================================================ -->
+  <dialog id="imageLightbox" class="lightbox-dialog" aria-label="Screenshot zoom preview">
+    <div class="lightbox-container">
+      <div class="lightbox-topbar">
+        <div class="lightbox-meta">
+          <span id="lightboxCounter" class="lightbox-counter">1 / 4</span>
+          <span id="lightboxCaption" class="lightbox-caption"></span>
+        </div>
+        <div class="lightbox-actions">
+          <a id="lightboxExternalLink" href="#" target="_blank" rel="noreferrer" class="lightbox-link">Live Demo ↗</a>
+          <button id="lightboxClose" class="icon-close-btn" type="button" aria-label="Close full view">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-body">
+        <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous screenshot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <img id="lightboxImg" src="" alt="Full resolution project screenshot" />
+        <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next screenshot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
