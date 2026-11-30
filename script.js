@@ -6,10 +6,8 @@ const PORTFOLIO_CONFIG = {
   email: "osaleh369@gmail.com",
   linkedin: "https://www.linkedin.com/in/omar-saleh-018793378",
   github: "https://github.com/omarsaleh10",
-  cvPath: "assets/Omar_Saleh_CV.pdf?v=2",
-  // Optional: paste your free access key from https://web3forms.com/ for direct silent form delivery.
-  // When empty, the form gracefully opens a pre-filled email draft and copies your message summary.
-  web3FormsAccessKey: "",
+  cvPath: "assets/OMARSALEHCV.pdf",
+  formSubmitEndpoint: "https://formsubmit.co/ajax/osaleh369@gmail.com",
 };
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -538,7 +536,9 @@ const TERMINAL_COMMANDS = {
     ];
   },
   cv: () => {
-    window.open(PORTFOLIO_CONFIG.cvPath, "_blank", "noopener,noreferrer");
+    const resolvedCvUrl =
+      document.querySelector(".nav-resume-btn")?.getAttribute("href") || PORTFOLIO_CONFIG.cvPath;
+    window.open(resolvedCvUrl, "_blank", "noopener,noreferrer");
     return [`<span class="t-green">Opening Omar_Saleh_CV.pdf ✓</span>`];
   },
   linkedin: () => {
@@ -1067,7 +1067,7 @@ featuredCards.forEach((card) => {
 });
 
 /* ==========================================================================
-   11. Smart Contact Form (Web3Forms-Ready + Instant Mailto Fallback)
+   11. Contact Form via FormSubmit.co AJAX
    ========================================================================== */
 
 const contactForm = document.querySelector("#contactForm");
@@ -1081,7 +1081,7 @@ contactForm?.addEventListener("submit", async (e) => {
   const formData = new FormData(contactForm);
   const name = String(formData.get("name") || "").trim();
   const email = String(formData.get("email") || "").trim();
-  const subject = String(formData.get("subject") || "Portfolio Inquiry").trim();
+  const subject = String(formData.get("subject") || "").trim();
   const message = String(formData.get("message") || "").trim();
 
   if (!name || !email || !message) {
@@ -1091,49 +1091,45 @@ contactForm?.addEventListener("submit", async (e) => {
   }
 
   formNote.classList.remove("error");
+  formNote.textContent = "";
 
-  // Mode A: Direct serverless delivery if Web3Forms key is configured
-  if (PORTFOLIO_CONFIG.web3FormsAccessKey) {
-    const label = submitBtn?.querySelector(".btn-label");
-    if (submitBtn) submitBtn.disabled = true;
-    if (label) label.textContent = "Sending...";
+  const label = submitBtn?.querySelector(".btn-label");
+  if (submitBtn) submitBtn.disabled = true;
+  if (label) label.textContent = "Sending...";
 
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: PORTFOLIO_CONFIG.web3FormsAccessKey,
-          name,
-          email,
-          subject: `[Portfolio] ${subject}`,
-          message,
-        }),
-      });
-      const result = await response.json();
-      if (result.success) {
-        formNote.textContent = "Message delivered! Omar will get back to you shortly ✓";
-        showToast("Message sent successfully ✓");
-        contactForm.reset();
-      } else {
-        throw new Error(result.message || "Submission failed");
-      }
-    } catch {
-      formNote.textContent = `Could not send directly. Please email ${PORTFOLIO_CONFIG.email}.`;
-      formNote.classList.add("error");
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-      if (label) label.textContent = "Send Message";
+  try {
+    const response = await fetch(PORTFOLIO_CONFIG.formSubmitEndpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        message,
+        _subject: subject ? `[Portfolio] ${subject} (from ${name})` : `Portfolio Contact from ${name}`,
+        _template: "table",
+        _captcha: "false",
+      }),
+    });
+
+    const result = await response.json();
+
+    if (response.ok && (result.success === "true" || result.success === true)) {
+      formNote.textContent = "Thank you! Your message has been sent directly to Omar ✓";
+      showToast("Message sent successfully ✓");
+      contactForm.reset();
+    } else if (result.message && result.message.toLowerCase().includes("activate")) {
+      formNote.textContent = `Please check ${PORTFOLIO_CONFIG.email} to confirm the one-time FormSubmit activation link.`;
+    } else {
+      throw new Error(result.message || "Failed to deliver message");
     }
-    return;
+  } catch {
+    formNote.classList.add("error");
+    formNote.textContent = `Could not send automatically. You can email directly at ${PORTFOLIO_CONFIG.email}.`;
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+    if (label) label.textContent = "Send Message";
   }
-
-  // Mode B: Instant zero-backend mailto launch + clipboard safety copy
-  const mailSubject = encodeURIComponent(`[Portfolio] ${subject} (from ${name})`);
-  const mailBody = encodeURIComponent(`Hi Omar,\n\n${message}\n\nBest,\n${name} (${email})`);
-  window.location.href = `mailto:${PORTFOLIO_CONFIG.email}?subject=${mailSubject}&body=${mailBody}`;
-
-  formNote.textContent = `Opening your email client addressed to ${PORTFOLIO_CONFIG.email} ✓`;
-  showToast("Email draft opened ✓");
-  contactForm.reset();
 });
