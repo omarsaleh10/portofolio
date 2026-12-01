@@ -6,7 +6,7 @@ const PORTFOLIO_CONFIG = {
   email: "osaleh369@gmail.com",
   linkedin: "https://www.linkedin.com/in/omar-saleh-018793378",
   github: "https://github.com/omarsaleh10",
-  cvPath: "assets/OMARSALEHCV.pdf",
+  cvPath: "/Omar_Saleh_CV.pdf",
   formSubmitEndpoint: "https://formsubmit.co/ajax/osaleh369@gmail.com",
 };
 
