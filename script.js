@@ -278,6 +278,32 @@ if (typingText && !prefersReducedMotion) {
 const cursorGlow = document.querySelector(".cursor-glow");
 const pointerPos = { x: -9999, y: -9999 };
 
+// Clone marquee tracks once for seamless infinite scroll (desktop & mobile)
+document.querySelectorAll("[data-marquee-clone]").forEach((track) => {
+  const clone = track.cloneNode(true);
+  clone.removeAttribute("data-marquee-clone");
+  clone.setAttribute("aria-hidden", "true");
+  track.parentElement?.appendChild(clone);
+});
+
+// Liquid caustic click/tap ripple on interactive glass controls
+if (!prefersReducedMotion) {
+  document.querySelectorAll(".skill-pill, .btn, .filter-btn, .nav-resume-btn").forEach((el) => {
+    el.addEventListener("pointerdown", (e) => {
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement("span");
+      ripple.className = "liquid-ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left}px`;
+      ripple.style.top = `${e.clientY - rect.top}px`;
+      el.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    });
+  });
+}
+
 if (hasFinePointer) {
   window.addEventListener(
     "pointermove",
@@ -295,14 +321,18 @@ if (hasFinePointer) {
     pointerPos.y = -9999;
   });
 
-  // Spotlight radial highlight per card
+  // Liquid Glass spotlight & prismatic refraction angle per card
   document.querySelectorAll(".spotlight-card").forEach((card) => {
     card.addEventListener(
       "pointermove",
       (e) => {
         const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const angle = Math.atan2(y - rect.height / 2, x - rect.width / 2) * (180 / Math.PI) + 90;
+        card.style.setProperty("--mx", `${x.toFixed(1)}px`);
+        card.style.setProperty("--my", `${y.toFixed(1)}px`);
+        card.style.setProperty("--liquid-angle", `${angle.toFixed(1)}deg`);
       },
       { passive: true }
     );

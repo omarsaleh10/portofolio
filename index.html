@@ -32,6 +32,17 @@
 </head>
 
 <body>
+  <!-- SVG Filter Definitions for Liquid Glass Refraction -->
+  <svg class="liquid-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <filter id="liquidGlass" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="1.2" result="softNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <!-- Ambient Visual Layers -->
   <canvas id="particleCanvas" aria-hidden="true"></canvas>
   <div class="aurora-layer" aria-hidden="true">
@@ -319,20 +330,216 @@
               <span class="bento-label">Daily Stack &amp; Ecosystem</span>
               <span class="marquee-hint">Hover to pause · Click any skill below to filter projects</span>
             </div>
-            <div class="marquee-track">
-              <div class="marquee-content">
-                <span>Next.js</span><span>React</span><span>JavaScript (ES6+)</span><span>Tailwind CSS</span>
-                <span>HTML5 / CSS3</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
-                <span>Python</span><span>FastAPI</span><span>Java</span><span>Spring Boot</span>
-                <span>Docker</span><span>RabbitMQ</span><span>RAG &amp; LangChain</span><span>Knowledge Graphs</span>
-                <span>OpenCV</span><span>PyQt</span><span>SQL</span><span>VHDL</span>
+
+            <div class="marquee-rows">
+              <!-- Row 1: Frontend & Full Stack -->
+              <div class="marquee-track">
+                <div class="marquee-content" data-marquee-clone>
+                  <span class="marquee-item" style="--brand: #ffffff">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <circle cx="12" cy="12" r="10" fill="#0B0F1A" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <path d="M8.5 16.5v-9l8.2 10.6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <path d="M15.5 7.5v5.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    Next.js
+                  </span>
+                  <span class="marquee-item" style="--brand: #61dafb">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                        <circle cx="12" cy="12" r="2.1" fill="#61DAFB"/>
+                        <ellipse cx="12" cy="12" rx="9.2" ry="3.7" stroke="#61DAFB" stroke-width="1.5"/>
+                        <ellipse cx="12" cy="12" rx="9.2" ry="3.7" stroke="#61DAFB" stroke-width="1.5" transform="rotate(60 12 12)"/>
+                        <ellipse cx="12" cy="12" rx="9.2" ry="3.7" stroke="#61DAFB" stroke-width="1.5" transform="rotate(120 12 12)"/>
+                      </svg>
+                    </span>
+                    React
+                  </span>
+                  <span class="marquee-item" style="--brand: #3178c6">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <rect x="2" y="2" width="20" height="20" rx="4" fill="#3178C6"/>
+                        <path fill="#FFF" d="M6.2 12.2h5.4v1.3H9.7v5.7H8.1v-5.7H6.2v-1.3zm6.4 5.9 1.1-.8c.4.6.9.9 1.6.9.7 0 1.1-.3 1.1-.7 0-.5-.4-.7-1.3-1l-.4-.2c-1.2-.5-1.9-1.1-1.9-2.3 0-1.2.9-2 2.3-2 1 0 1.7.4 2.2 1.2l-1.1.7c-.3-.4-.6-.7-1.1-.7-.5 0-.8.3-.8.6 0 .4.3.6 1.1 1l.4.2c1.3.5 2.1 1.2 2.1 2.4 0 1.4-1.1 2.2-2.6 2.2-1.4 0-2.2-.6-2.6-1.5z"/>
+                      </svg>
+                    </span>
+                    TypeScript
+                  </span>
+                  <span class="marquee-item" style="--brand: #f7df1e">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <rect x="2" y="2" width="20" height="20" rx="4" fill="#F7DF1E"/>
+                        <path fill="#111" d="M10.8 17.4c0 1.4-.8 2.1-2.1 2.1-.9 0-1.6-.4-2-1.1l1.2-.7c.2.4.5.6.9.6.4 0 .6-.2.6-.9v-5.1h1.4v5.1zm2.2.7 1.2-.7c.3.6.8.9 1.5.9.6 0 1-.3 1-.7 0-.5-.4-.7-1.2-1l-.4-.2c-1.2-.5-2-1.1-2-2.4 0-1.2.9-2.1 2.3-2.1 1 0 1.8.4 2.3 1.3l-1.2.8c-.3-.5-.6-.7-1.1-.7-.5 0-.8.3-.8.7 0 .5.3.7 1.1 1l.4.2c1.4.6 2.2 1.2 2.2 2.5 0 1.4-1.1 2.2-2.6 2.2-1.4 0-2.3-.6-2.7-1.6z"/>
+                      </svg>
+                    </span>
+                    JavaScript (ES6+)
+                  </span>
+                  <span class="marquee-item" style="--brand: #38bdf8">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="#38BDF8" d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35C13.38 10.84 14.5 12 17 12c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C15.62 7.16 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35C8.38 16.84 9.5 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C10.62 13.16 9.5 12 7 12z"/>
+                      </svg>
+                    </span>
+                    Tailwind CSS
+                  </span>
+                  <span class="marquee-item" style="--brand: #e34f26">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="#E34F26" d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3z"/>
+                        <path fill="#FFF" d="M12 17.4l4-1.1.6-6.3H9.5l-.2-2.2h7.5l.2-2.1H7l.6 6.4h6.7l-.2 2.5-2.1.6-2.1-.6-.1-1.5H7.7l.3 3.2 4 1.1z"/>
+                      </svg>
+                    </span>
+                    HTML5 / CSS3
+                  </span>
+                  <span class="marquee-item" style="--brand: #5fa04e">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#5FA04E"/>
+                        <text x="12" y="15.2" text-anchor="middle" fill="#04060C" font-family="Inter, sans-serif" font-size="8.5" font-weight="800">JS</text>
+                      </svg>
+                    </span>
+                    Node.js
+                  </span>
+                  <span class="marquee-item" style="--brand: #cbd5e1">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                        <circle cx="12" cy="12" r="9.5" stroke="#CBD5E1" stroke-width="1.5" fill="#0B0F1A"/>
+                        <text x="12" y="15.2" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="8.5" font-weight="700">ex</text>
+                      </svg>
+                    </span>
+                    Express
+                  </span>
+                  <span class="marquee-item" style="--brand: #47a248">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="#47A248" d="M12.3 2.2c.6 1.5 4.9 4.7 4.9 10.1 0 4.4-2.8 7-4.5 8.1l-.4 1.6h-.7l-.3-1.6c-1.7-1.1-4.5-3.7-4.5-8.1 0-5.4 4.3-8.6 4.9-10.1h.6z"/>
+                        <path fill="#B8E986" d="M12 4.5v15.4c1.5-1 3.7-3.3 3.7-7.4 0-4.2-2.7-6.8-3.7-8z" opacity="0.5"/>
+                      </svg>
+                    </span>
+                    MongoDB
+                  </span>
+                  <span class="marquee-item" style="--brand: #38bdf8">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                        <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.8"/>
+                        <path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13" stroke="#38BDF8" stroke-width="1.8"/>
+                        <path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8" stroke="#38BDF8" stroke-width="1.6"/>
+                      </svg>
+                    </span>
+                    SQL
+                  </span>
+                </div>
               </div>
-              <div class="marquee-content" aria-hidden="true">
-                <span>Next.js</span><span>React</span><span>JavaScript (ES6+)</span><span>Tailwind CSS</span>
-                <span>HTML5 / CSS3</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
-                <span>Python</span><span>FastAPI</span><span>Java</span><span>Spring Boot</span>
-                <span>Docker</span><span>RabbitMQ</span><span>RAG &amp; LangChain</span><span>Knowledge Graphs</span>
-                <span>OpenCV</span><span>PyQt</span><span>SQL</span><span>VHDL</span>
+
+              <!-- Row 2: Backend, AI & Systems -->
+              <div class="marquee-track marquee-reverse">
+                <div class="marquee-content" data-marquee-clone>
+                  <span class="marquee-item" style="--brand: #3776ab">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="#3776AB" d="M11.9 2C7.3 2 7.6 4 7.6 4v2.1h4.5v.6H5.9S3 6.4 3 11s2.6 4.4 2.6 4.4h1.5v-2.1s-.1-2.6 2.5-2.6h4.4s2.4 0 2.4-2.4V4.4S16.8 2 11.9 2zm-2.4 1.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/>
+                        <path fill="#FFD43B" d="M12.1 22c4.6 0 4.3-2 4.3-2v-2.1h-4.5v-.6h6.2s2.9.3 2.9-4.3-2.6-4.4-2.6-4.4h-1.5v2.1s.1 2.6-2.5 2.6H10s-2.4 0-2.4 2.4v3.9S7.2 22 12.1 22zm2.4-1.4a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"/>
+                      </svg>
+                    </span>
+                    Python
+                  </span>
+                  <span class="marquee-item" style="--brand: #009688">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <circle cx="12" cy="12" r="10" fill="#009688"/>
+                        <path fill="#FFF" d="M13 5.5L7.5 13h4.2l-.7 5.5 5.5-7.5h-4.2l.7-5.5z"/>
+                      </svg>
+                    </span>
+                    FastAPI
+                  </span>
+                  <span class="marquee-item" style="--brand: #f89820">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                        <path d="M9.5 14.2c-1.8.4-2.8 1-2.8 1.6 0 1 2.4 1.7 5.3 1.7s5.3-.7 5.3-1.7c0-.4-.5-.8-1.4-1.2" stroke="#5382A1" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M8.4 10.6h6.8v2.6a3.4 3.4 0 0 1-6.8 0v-2.6z" stroke="#5382A1" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M15.2 11.1h1.3a1.6 1.6 0 0 1 0 3.2h-1.3" stroke="#5382A1" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M10.5 8.5c-.6-1.1.8-2.1.2-3.4M13.3 8.5c-.6-1.1.8-2.1.2-3.4" stroke="#F89820" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M7.2 19.6c2.6.9 7 .9 9.6 0" stroke="#F89820" stroke-width="1.6" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    Java
+                  </span>
+                  <span class="marquee-item" style="--brand: #6db33f">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#6DB33F"/>
+                        <path d="M12 7v4.5" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M8.8 9.2a4.8 4.8 0 1 0 6.4 0" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      </svg>
+                    </span>
+                    Spring Boot
+                  </span>
+                  <span class="marquee-item" style="--brand: #2496ed">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="#2496ED" d="M13.5 6h2.2v2h-2.2V6zm-2.8 0h2.2v2h-2.2V6zm-2.8 2.6h2.2v2H7.9v-2zm2.8 0h2.2v2h-2.2v-2zm2.8 0h2.2v2h-2.2v-2zm-8.4 2.6h2.2v2H5.1v-2zm2.8 0h2.2v2H7.9v-2zm2.8 0h2.2v2h-2.2v-2zm2.8 0h2.2v2h-2.2v-2zm7.7 1.3c-.6-.4-1.8-.5-2.6-.3-.2-1-.8-1.9-1.6-2.4l-.3-.2-.2.3c-.5.8-.7 2-.4 3-.4.2-1.1.5-2.1.5H3.1c-.2 1.2 0 2.9 1 4.1 1.1 1.4 2.8 2.1 5.1 2.1 4.8 0 8.4-2.2 10.1-6.3.7 0 2.1 0 2.8-1.4l.1-.2-.2-.2z"/>
+                      </svg>
+                    </span>
+                    Docker
+                  </span>
+                  <span class="marquee-item" style="--brand: #ff6600">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="#FF6600" d="M19.5 11.2h-4.9V5.3a1.3 1.3 0 0 0-2.6 0v5.9h-1.8V5.3a1.3 1.3 0 0 0-2.6 0v5.9H4.5A1.5 1.5 0 0 0 3 12.7v6.8A1.5 1.5 0 0 0 4.5 21h15a1.5 1.5 0 0 0 1.5-1.5v-6.8a1.5 1.5 0 0 0-1.5-1.5zm-2.3 6.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/>
+                      </svg>
+                    </span>
+                    RabbitMQ
+                  </span>
+                  <span class="marquee-item" style="--brand: #28d7ff">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#28D7FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z" fill="#28D7FF" fill-opacity="0.22"/>
+                        <path d="M5 17h14M7 20.5h10"/>
+                      </svg>
+                    </span>
+                    RAG &amp; LangChain
+                  </span>
+                  <span class="marquee-item" style="--brand: #7c83ff">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#7C83FF" stroke-width="1.8">
+                        <path d="M8.5 7.5l7 3M15.5 13.5l-7 3M6.5 9v6"/>
+                        <circle cx="6.5" cy="6.5" r="2.3" fill="#7C83FF"/>
+                        <circle cx="17.5" cy="12" r="2.3" fill="#28D7FF"/>
+                        <circle cx="6.5" cy="17.5" r="2.3" fill="#5CF2B3"/>
+                      </svg>
+                    </span>
+                    Knowledge Graphs
+                  </span>
+                  <span class="marquee-item" style="--brand: #5cf2b3">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                        <circle cx="12" cy="6.8" r="3.4" stroke="#FF4B4B" stroke-width="2.2" stroke-dasharray="16 6" stroke-dashoffset="-2"/>
+                        <circle cx="7.2" cy="15.8" r="3.4" stroke="#4ADE80" stroke-width="2.2" stroke-dasharray="16 6" stroke-dashoffset="4"/>
+                        <circle cx="16.8" cy="15.8" r="3.4" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="16 6" stroke-dashoffset="10"/>
+                      </svg>
+                    </span>
+                    OpenCV
+                  </span>
+                  <span class="marquee-item" style="--brand: #41cd52">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="#41CD52" d="M5 4h15v13l-3 3H4V7l1-3z"/>
+                        <text x="12" y="15.2" text-anchor="middle" fill="#04060C" font-family="Inter, sans-serif" font-size="9.5" font-weight="800">Qt</text>
+                      </svg>
+                    </span>
+                    PyQt
+                  </span>
+                  <span class="marquee-item" style="--brand: #a78bfa">
+                    <span class="marquee-logo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#A78BFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="6" width="12" height="12" rx="2" fill="#A78BFA" fill-opacity="0.18"/>
+                        <rect x="9.5" y="9.5" width="5" height="5" rx="0.8"/>
+                        <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+                      </svg>
+                    </span>
+                    VHDL
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -364,13 +571,76 @@
               <h3>Programming Languages</h3>
             </div>
             <div class="skill-list">
-              <button type="button" class="skill-pill" data-skill="python">Python</button>
-              <button type="button" class="skill-pill" data-skill="java">Java</button>
-              <button type="button" class="skill-pill" data-skill="javascript">JavaScript</button>
-              <button type="button" class="skill-pill" data-skill="typescript">TypeScript</button>
-              <button type="button" class="skill-pill" data-skill="c">C / C++</button>
-              <button type="button" class="skill-pill" data-skill="sql">SQL</button>
-              <button type="button" class="skill-pill" data-skill="vhdl">VHDL</button>
+              <button type="button" class="skill-pill" data-skill="python" style="--brand: #3776ab">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <path fill="#3776AB" d="M11.9 2C7.3 2 7.6 4 7.6 4v2.1h4.5v.6H5.9S3 6.4 3 11s2.6 4.4 2.6 4.4h1.5v-2.1s-.1-2.6 2.5-2.6h4.4s2.4 0 2.4-2.4V4.4S16.8 2 11.9 2zm-2.4 1.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/>
+                    <path fill="#FFD43B" d="M12.1 22c4.6 0 4.3-2 4.3-2v-2.1h-4.5v-.6h6.2s2.9.3 2.9-4.3-2.6-4.4-2.6-4.4h-1.5v2.1s.1 2.6-2.5 2.6H10s-2.4 0-2.4 2.4v3.9S7.2 22 12.1 22zm2.4-1.4a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"/>
+                  </svg>
+                </span>
+                <span>Python</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="java" style="--brand: #f89820">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                    <path d="M9.5 14.2c-1.8.4-2.8 1-2.8 1.6 0 1 2.4 1.7 5.3 1.7s5.3-.7 5.3-1.7c0-.4-.5-.8-1.4-1.2" stroke="#5382A1" stroke-width="1.7" stroke-linecap="round"/>
+                    <path d="M8.4 10.6h6.8v2.6a3.4 3.4 0 0 1-6.8 0v-2.6z" stroke="#5382A1" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M15.2 11.1h1.3a1.6 1.6 0 0 1 0 3.2h-1.3" stroke="#5382A1" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M10.5 8.5c-.6-1.1.8-2.1.2-3.4M13.3 8.5c-.6-1.1.8-2.1.2-3.4" stroke="#F89820" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M7.2 19.6c2.6.9 7 .9 9.6 0" stroke="#F89820" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>Java</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="javascript" style="--brand: #f7df1e">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <rect x="2" y="2" width="20" height="20" rx="4" fill="#F7DF1E"/>
+                    <path fill="#111" d="M10.8 17.4c0 1.4-.8 2.1-2.1 2.1-.9 0-1.6-.4-2-1.1l1.2-.7c.2.4.5.6.9.6.4 0 .6-.2.6-.9v-5.1h1.4v5.1zm2.2.7 1.2-.7c.3.6.8.9 1.5.9.6 0 1-.3 1-.7 0-.5-.4-.7-1.2-1l-.4-.2c-1.2-.5-2-1.1-2-2.4 0-1.2.9-2.1 2.3-2.1 1 0 1.8.4 2.3 1.3l-1.2.8c-.3-.5-.6-.7-1.1-.7-.5 0-.8.3-.8.7 0 .5.3.7 1.1 1l.4.2c1.4.6 2.2 1.2 2.2 2.5 0 1.4-1.1 2.2-2.6 2.2-1.4 0-2.3-.6-2.7-1.6z"/>
+                  </svg>
+                </span>
+                <span>JavaScript</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="typescript" style="--brand: #3178c6">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <rect x="2" y="2" width="20" height="20" rx="4" fill="#3178C6"/>
+                    <path fill="#FFF" d="M6.2 12.2h5.4v1.3H9.7v5.7H8.1v-5.7H6.2v-1.3zm6.4 5.9 1.1-.8c.4.6.9.9 1.6.9.7 0 1.1-.3 1.1-.7 0-.5-.4-.7-1.3-1l-.4-.2c-1.2-.5-1.9-1.1-1.9-2.3 0-1.2.9-2 2.3-2 1 0 1.7.4 2.2 1.2l-1.1.7c-.3-.4-.6-.7-1.1-.7-.5 0-.8.3-.8.6 0 .4.3.6 1.1 1l.4.2c1.3.5 2.1 1.2 2.1 2.4 0 1.4-1.1 2.2-2.6 2.2-1.4 0-2.2-.6-2.6-1.5z"/>
+                  </svg>
+                </span>
+                <span>TypeScript</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="c" style="--brand: #659ad2">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#00599C"/>
+                    <path fill="#659AD2" d="M21 7v10l-9 5V12z" opacity="0.45"/>
+                    <path fill="#FFF" d="M12.2 15.8A3.8 3.8 0 1 1 12.2 8.2c1.4 0 2.6.7 3.2 1.9l-1.7 1a1.9 1.9 0 1 0 0 1.8l1.7 1a3.8 3.8 0 0 1-3.2 1.9z"/>
+                    <path fill="#FFF" d="M16.2 11.4h.9v-.9h.7v.9h.9v.7h-.9v.9h-.7v-.9h-.9z"/>
+                  </svg>
+                </span>
+                <span>C / C++</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="sql" style="--brand: #38bdf8">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                    <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.8"/>
+                    <path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13" stroke="#38BDF8" stroke-width="1.8"/>
+                    <path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8" stroke="#38BDF8" stroke-width="1.6"/>
+                  </svg>
+                </span>
+                <span>SQL</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="vhdl" style="--brand: #a78bfa">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#A78BFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="6" width="12" height="12" rx="2" fill="#A78BFA" fill-opacity="0.18"/>
+                    <rect x="9.5" y="9.5" width="5" height="5" rx="0.8"/>
+                    <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+                  </svg>
+                </span>
+                <span>VHDL</span>
+              </button>
             </div>
           </article>
 
@@ -387,11 +657,53 @@
               <h3>Frontend Development</h3>
             </div>
             <div class="skill-list">
-              <button type="button" class="skill-pill" data-skill="next.js">Next.js</button>
-              <button type="button" class="skill-pill" data-skill="react">React</button>
-              <button type="button" class="skill-pill" data-skill="tailwind">Tailwind CSS</button>
-              <button type="button" class="skill-pill" data-skill="html">HTML5</button>
-              <button type="button" class="skill-pill" data-skill="css">Modern CSS</button>
+              <button type="button" class="skill-pill" data-skill="next.js" style="--brand: #ffffff">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <circle cx="12" cy="12" r="10" fill="#0B0F1A" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <path d="M8.5 16.5v-9l8.2 10.6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M15.5 7.5v5.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>Next.js</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="react" style="--brand: #61dafb">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                    <circle cx="12" cy="12" r="2.1" fill="#61DAFB"/>
+                    <ellipse cx="12" cy="12" rx="9.2" ry="3.7" stroke="#61DAFB" stroke-width="1.5"/>
+                    <ellipse cx="12" cy="12" rx="9.2" ry="3.7" stroke="#61DAFB" stroke-width="1.5" transform="rotate(60 12 12)"/>
+                    <ellipse cx="12" cy="12" rx="9.2" ry="3.7" stroke="#61DAFB" stroke-width="1.5" transform="rotate(120 12 12)"/>
+                  </svg>
+                </span>
+                <span>React</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="tailwind" style="--brand: #38bdf8">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <path fill="#38BDF8" d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35C13.38 10.84 14.5 12 17 12c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C15.62 7.16 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35C8.38 16.84 9.5 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C10.62 13.16 9.5 12 7 12z"/>
+                  </svg>
+                </span>
+                <span>Tailwind CSS</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="html" style="--brand: #e34f26">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <path fill="#E34F26" d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3z"/>
+                    <path fill="#FFF" d="M12 17.4l4-1.1.6-6.3H9.5l-.2-2.2h7.5l.2-2.1H7l.6 6.4h6.7l-.2 2.5-2.1.6-2.1-.6-.1-1.5H7.7l.3 3.2 4 1.1z"/>
+                  </svg>
+                </span>
+                <span>HTML5</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="css" style="--brand: #2965f1">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <path fill="#2965F1" d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3z"/>
+                    <path fill="#FFF" d="M7.3 5.7h9.4l-.2 2.1h-4.7l.2 2.1h4.3l-.5 6.3-3.8 1.1-3.8-1.1-.3-3.1h2.1l.1 1.5 1.9.5 1.9-.5.2-2.6H7.8l-.2-2.1h4.1l-.2-2.1H7.5l-.2-2.1z"/>
+                  </svg>
+                </span>
+                <span>Modern CSS</span>
+              </button>
             </div>
           </article>
 
@@ -408,12 +720,59 @@
               <h3>Backend &amp; Full Stack</h3>
             </div>
             <div class="skill-list">
-              <button type="button" class="skill-pill" data-skill="mern">MERN Stack</button>
-              <button type="button" class="skill-pill" data-skill="spring boot">Spring Boot</button>
-              <button type="button" class="skill-pill" data-skill="docker">Docker</button>
-              <button type="button" class="skill-pill" data-skill="rabbitmq">RabbitMQ</button>
-              <button type="button" class="skill-pill" data-skill="rest">REST APIs</button>
-              <button type="button" class="skill-pill" data-skill="database">Databases</button>
+              <button type="button" class="skill-pill" data-skill="mern" style="--brand: #47a248">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <path fill="#47A248" d="M12.3 2.2c.6 1.5 4.9 4.7 4.9 10.1 0 4.4-2.8 7-4.5 8.1l-.4 1.6h-.7l-.3-1.6c-1.7-1.1-4.5-3.7-4.5-8.1 0-5.4 4.3-8.6 4.9-10.1h.6z"/>
+                    <path fill="#B8E986" d="M12 4.5v15.4c1.5-1 3.7-3.3 3.7-7.4 0-4.2-2.7-6.8-3.7-8z" opacity="0.5"/>
+                  </svg>
+                </span>
+                <span>MERN Stack</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="spring boot" style="--brand: #6db33f">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#6DB33F"/>
+                    <path d="M12 7v4.5" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M8.8 9.2a4.8 4.8 0 1 0 6.4 0" stroke="#FFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+                  </svg>
+                </span>
+                <span>Spring Boot</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="docker" style="--brand: #2496ed">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <path fill="#2496ED" d="M13.5 6h2.2v2h-2.2V6zm-2.8 0h2.2v2h-2.2V6zm-2.8 2.6h2.2v2H7.9v-2zm2.8 0h2.2v2h-2.2v-2zm2.8 0h2.2v2h-2.2v-2zm-8.4 2.6h2.2v2H5.1v-2zm2.8 0h2.2v2H7.9v-2zm2.8 0h2.2v2h-2.2v-2zm2.8 0h2.2v2h-2.2v-2zm7.7 1.3c-.6-.4-1.8-.5-2.6-.3-.2-1-.8-1.9-1.6-2.4l-.3-.2-.2.3c-.5.8-.7 2-.4 3-.4.2-1.1.5-2.1.5H3.1c-.2 1.2 0 2.9 1 4.1 1.1 1.4 2.8 2.1 5.1 2.1 4.8 0 8.4-2.2 10.1-6.3.7 0 2.1 0 2.8-1.4l.1-.2-.2-.2z"/>
+                  </svg>
+                </span>
+                <span>Docker</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="rabbitmq" style="--brand: #ff6600">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <path fill="#FF6600" d="M19.5 11.2h-4.9V5.3a1.3 1.3 0 0 0-2.6 0v5.9h-1.8V5.3a1.3 1.3 0 0 0-2.6 0v5.9H4.5A1.5 1.5 0 0 0 3 12.7v6.8A1.5 1.5 0 0 0 4.5 21h15a1.5 1.5 0 0 0 1.5-1.5v-6.8a1.5 1.5 0 0 0-1.5-1.5zm-2.3 6.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/>
+                  </svg>
+                </span>
+                <span>RabbitMQ</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="rest" style="--brand: #28d7ff">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#28D7FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14"/>
+                  </svg>
+                </span>
+                <span>REST APIs</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="database" style="--brand: #5cf2b3">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5CF2B3" stroke-width="1.8">
+                    <ellipse cx="12" cy="5.5" rx="7.5" ry="2.6" fill="#5CF2B3" fill-opacity="0.2"/>
+                    <path d="M4.5 5.5v6.5c0 1.44 3.36 2.6 7.5 2.6s7.5-1.16 7.5-2.6V5.5"/>
+                    <path d="M4.5 12v6.5c0 1.44 3.36 2.6 7.5 2.6s7.5-1.16 7.5-2.6V12"/>
+                  </svg>
+                </span>
+                <span>Databases</span>
+              </button>
             </div>
           </article>
 
@@ -431,11 +790,54 @@
               <h3>AI, Vision &amp; Systems</h3>
             </div>
             <div class="skill-list">
-              <button type="button" class="skill-pill" data-skill="rag">RAG Systems</button>
-              <button type="button" class="skill-pill" data-skill="knowledge graph">Knowledge Graphs</button>
-              <button type="button" class="skill-pill" data-skill="ai">AI Assistants</button>
-              <button type="button" class="skill-pill" data-skill="opencv">Image Processing</button>
-              <button type="button" class="skill-pill" data-skill="gui">PyQt GUI</button>
+              <button type="button" class="skill-pill" data-skill="rag" style="--brand: #28d7ff">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#28D7FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z" fill="#28D7FF" fill-opacity="0.22"/>
+                    <path d="M5 17h14M7 20.5h10"/>
+                  </svg>
+                </span>
+                <span>RAG Systems</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="knowledge graph" style="--brand: #7c83ff">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#7C83FF" stroke-width="1.8">
+                    <path d="M8.5 7.5l7 3M15.5 13.5l-7 3M6.5 9v6"/>
+                    <circle cx="6.5" cy="6.5" r="2.3" fill="#7C83FF"/>
+                    <circle cx="17.5" cy="12" r="2.3" fill="#28D7FF"/>
+                    <circle cx="6.5" cy="17.5" r="2.3" fill="#5CF2B3"/>
+                  </svg>
+                </span>
+                <span>Knowledge Graphs</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="ai" style="--brand: #ff5f9e">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FF5F9E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>
+                    <circle cx="12" cy="12" r="4" fill="#FF5F9E" fill-opacity="0.24"/>
+                  </svg>
+                </span>
+                <span>AI Assistants</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="opencv" style="--brand: #5cf2b3">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                    <circle cx="12" cy="6.8" r="3.4" stroke="#FF4B4B" stroke-width="2.2" stroke-dasharray="16 6" stroke-dashoffset="-2"/>
+                    <circle cx="7.2" cy="15.8" r="3.4" stroke="#4ADE80" stroke-width="2.2" stroke-dasharray="16 6" stroke-dashoffset="4"/>
+                    <circle cx="16.8" cy="15.8" r="3.4" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="16 6" stroke-dashoffset="10"/>
+                  </svg>
+                </span>
+                <span>Image Processing</span>
+              </button>
+              <button type="button" class="skill-pill" data-skill="gui" style="--brand: #41cd52">
+                <span class="skill-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <path fill="#41CD52" d="M5 4h15v13l-3 3H4V7l1-3z"/>
+                    <text x="12" y="15.2" text-anchor="middle" fill="#04060C" font-family="Inter, sans-serif" font-size="9.5" font-weight="800">Qt</text>
+                  </svg>
+                </span>
+                <span>PyQt GUI</span>
+              </button>
             </div>
           </article>
         </div>
